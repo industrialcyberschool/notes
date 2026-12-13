@@ -228,9 +228,10 @@ Settings → Pages → Source: "GitHub Actions". The site is served under the `i
 
 ## License
 
-The content is licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) (see [LICENSE](LICENSE)).
+The content (documents and posters) is licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/); the code (Makefile, scripts, LaTeX styles, website code) under the MIT License (see [LICENSE](LICENSE)).
 **The Industrial Cyber School name, logo and mark are not covered by that licence**: when you reuse the notes, credit "Industrial Cyber School", but do not use the logo or imply endorsement.
 Bundled third-party files keep their own licences: Barlow and IBM Plex Mono (SIL Open Font License 1.1, `templates/fonts/`, `pages/assets/fonts/`), Fuse.js and PDF.js (Apache License 2.0, `pages/assets/vendor/`).
+PDF.js is pinned at 3.11.174; it is affected by CVE-2024-4367, which the viewer avoids by disabling eval and only opening the site's own PDFs (see `pages/assets/vendor/pdfjs/VENDORED.txt`).
 
 ---
 

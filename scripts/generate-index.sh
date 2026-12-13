@@ -52,7 +52,7 @@ cat > "$OUT" << HTMLEOF
 <div class="label">Free · ${PDF_COUNT} documents · ${POSTER_COUNT} posters · CC BY-SA 4.0</div>
 <h1>OT security <span class="amber">notes</span></h1>
 <p class="lead">Short, vendor-neutral PDFs on industrial control system security: fundamentals, standards, protocols, architecture,
-threats, detection, incident response and assessments. Each document is under 10 pages, and most come with a one-page poster.</p>
+threats, detection, incident response and assessments. Each document is under 10 pages and comes with a one-page poster.</p>
 <div class="btns"><a class="btn primary" href="ot-security-notes-all.zip" download>Download all (ZIP)</a><a class="btn" href="${REPO}">Source on GitHub</a></div>
 </div></section>
 <div class="wrap">
@@ -121,7 +121,7 @@ Found a mistake? <a href="${REPO}/issues">Report it on GitHub</a> or <a href="${
 <footer><div class="wrap"><div>Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · The name and logo are not covered by that licence.<br>
 Fonts: Barlow (<a href="assets/fonts/OFL-Barlow.txt">OFL</a>), IBM Plex Mono (<a href="assets/fonts/OFL-IBMPlexMono.txt">OFL</a>) · Search: Fuse.js (<a href="assets/vendor/fuse/LICENSE">Apache-2.0</a>) · Viewer: PDF.js (<a href="assets/vendor/pdfjs/LICENSE">Apache-2.0</a>).<br>
 Isolated lab, for education and defence. Only test systems you own or are authorised to test.</div>
-<div><a href="${REPO}">Source</a> · <a href="mailto:hello@industrialcyberschool.com">Contact</a> · <a href="/legal/">Legal notice (Impressum)</a> · <a href="/privacy/">Privacy</a></div></div></footer>
+<div><a href="/errata/">Errata</a> · <a href="${REPO}">Source</a> · <a href="mailto:hello@industrialcyberschool.com">Contact</a> · <a href="/legal/">Legal notice (Impressum)</a> · <a href="/privacy/">Privacy</a></div></div></footer>
 <script src="assets/vendor/fuse/fuse.min.js"></script>
 <script src="assets/index.js"></script>
 </body>

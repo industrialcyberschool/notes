@@ -77,9 +77,9 @@ A Safety Instrumented System is an \textbf{autonomous control system} that bring
     num/.style={circle, fill=#1, text=white, font=\scriptsize\bfseries, minimum size=0.33cm, inner sep=0pt},
     num/.default={otdanger},
 ]
-    \node[num=otwarning] (n1) at (0,0) {1};
+    \node[num=highlight, text=darkgray] (n1) at (0,0) {1};
     \node[step=otwarning, right=3pt of n1] (s1) {Compromise corporate IT ($\sim$2014)};
-    \node[num=otwarning, below=2pt of n1] (n2) {2};
+    \node[num=highlight, text=darkgray, below=2pt of n1] (n2) {2};
     \node[step=otwarning, right=3pt of n2] (s2) {Lateral movement IT $\rightarrow$ OT};
     \node[num=otdanger, below=2pt of n2] (n3) {3};
     \node[step=otdanger, right=3pt of n3] (s3) {Access SIS engineering workstation};

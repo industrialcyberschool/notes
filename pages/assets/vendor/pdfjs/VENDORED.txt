@@ -1,0 +1,9 @@
+PDF.js 3.11.174 (Mozilla, Apache License 2.0, see LICENSE), from the npm
+package pdfjs-dist@3.11.174 (build/pdf.min.js, build/pdf.worker.min.js).
+
+Security note: this version is affected by CVE-2024-4367 (arbitrary
+JavaScript execution when a malicious PDF is opened with eval enabled).
+The viewer is not exposed to it: assets/viewer.js opens PDF.js with
+isEvalSupported: false and only loads the site's own PDFs (file names
+matching ^[0-9]{3}-[a-z0-9-]+\.pdf$, same origin, CSP connect-src 'self').
+Upgrade to PDF.js 4.2.67 or later when the viewer is next reworked.

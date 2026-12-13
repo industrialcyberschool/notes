@@ -76,12 +76,12 @@ Predictable communication patterns & API-driven, event-based architectures \\
 \node[level, fill=otinfo!20] (l0) at (0,-2) {Level 0: Physical Process};
 
 % Traditional flow arrows
-\draw[arrow, gray] (l5) -- (l4);
-\draw[arrow, gray] (l4) -- (l35);
-\draw[arrow, gray] (l35) -- (l3);
-\draw[arrow, gray] (l3) -- (l2);
-\draw[arrow, gray] (l2) -- (l1);
-\draw[arrow, gray] (l1) -- (l0);
+\draw[arrow, mediumgray] (l5) -- (l4);
+\draw[arrow, mediumgray] (l4) -- (l35);
+\draw[arrow, mediumgray] (l35) -- (l3);
+\draw[arrow, mediumgray] (l3) -- (l2);
+\draw[arrow, mediumgray] (l2) -- (l1);
+\draw[arrow, mediumgray] (l1) -- (l0);
 
 % Label
 \node[font=\scriptsize, right, align=left] at (4.5,1) {Traditional model:\\Traffic flows only\\between adjacent\\levels};
@@ -270,11 +270,11 @@ Segment within zones, not just between them:
 \node[asset, fill=white] (t3) at (-4.5,-0.7) {Server};
 \node[asset, fill=white] (t4) at (-2.5,-0.7) {PLC};
 % Network bus line
-\draw[thick, gray] (-5.2,-0.1) -- (-1.8,-0.1);
-\draw[thick, gray] (t1.south) -- (-4.5,-0.1);
-\draw[thick, gray] (t2.south) -- (-2.5,-0.1);
-\draw[thick, gray] (t3.north) -- (-4.5,-0.1);
-\draw[thick, gray] (t4.north) -- (-2.5,-0.1);
+\draw[thick, mediumgray] (-5.2,-0.1) -- (-1.8,-0.1);
+\draw[thick, mediumgray] (t1.south) -- (-4.5,-0.1);
+\draw[thick, mediumgray] (t2.south) -- (-2.5,-0.1);
+\draw[thick, mediumgray] (t3.north) -- (-4.5,-0.1);
+\draw[thick, mediumgray] (t4.north) -- (-2.5,-0.1);
 
 % Micro-segmented
 \node[zone=otaccent] at (3.5,0) {};

@@ -227,7 +227,7 @@ The DMZ is \textbf{critical} for protecting OT networks. Never allow direct conn
 \node[level, fill=zone4] (l5) at (0,0) {Level 5: Enterprise Network};
 \node[level, fill=zone4!80] (l4) at (0,-1.2) {Level 4: Site Business Planning};
 
-\node[level, fill=zone35, minimum height=0.7cm] (dmz) at (0,-2.4) {DMZ (Level 3.5)};
+\node[level, fill=highlight, text=darkgray, minimum height=0.7cm] (dmz) at (0,-2.4) {DMZ (Level 3.5)};
 
 \node[level, fill=zone3] (l3) at (0,-3.6) {Level 3: Site Operations};
 \node[level, fill=zone2] (l2) at (0,-4.8) {Level 2: Area Supervisory Control};
@@ -245,12 +245,12 @@ The DMZ is \textbf{critical} for protecting OT networks. Never allow direct conn
 
 % Zone labels on left
 \node[font=\scriptsize\bfseries, text=zone4, anchor=east] at (-5,-0.6) {IT ZONE};
-\node[font=\scriptsize\bfseries, text=zone35, anchor=east] at (-5,-2.4) {BUFFER};
+\node[font=\scriptsize\bfseries, text=warningtext, anchor=east] at (-5,-2.4) {BUFFER};
 \node[font=\scriptsize\bfseries, text=zone1, anchor=east] at (-5,-5.4) {OT ZONE};
 
 % Firewall indicators
-\draw[red, line width=1.5pt, dashed] (-4.5,-1.75) -- (4.5,-1.75);
-\draw[red, line width=1.5pt, dashed] (-4.5,-3.05) -- (4.5,-3.05);
+\draw[danger, line width=1.5pt, dashed] (-4.5,-1.75) -- (4.5,-1.75);
+\draw[danger, line width=1.5pt, dashed] (-4.5,-3.05) -- (4.5,-3.05);
 \node[font=\tiny, text=danger] at (4,-1.75) {Firewall};
 \node[font=\tiny, text=danger] at (4,-3.05) {Firewall};
 

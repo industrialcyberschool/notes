@@ -45,15 +45,15 @@ Containment in OT requires balancing \textbf{cybersecurity response with operati
         align=center, font=\scriptsize\bfseries},
     lvl/.default={otaccent},
     lbl/.style={font=\scriptsize, anchor=west},
-    arr/.style={->, thick, >=stealth, gray!60},
+    arr/.style={->, thick, >=stealth, mediumgray!60},
 ]
     \node[lvl=otsuccess] (l1) at (0,0) {\textcolor{otsuccess!80!black}{L1: Host Isolation}};
     \node[lbl, right=2pt of l1] {\textcolor{otsuccess}{\faIcon{circle}}};
     \node[lvl=otinfo, below=3pt of l1] (l2) {\textcolor{otinfo!80!black}{L2: Segment Isolation}};
     \node[lbl, right=2pt of l2] {\textcolor{otinfo}{\faIcon{circle}}};
-    \node[lvl=otwarning, below=3pt of l2] (l3) {\textcolor{otwarning!80!black}{L3: Zone Isolation}};
+    \node[lvl=otwarning, below=3pt of l2] (l3) {\textcolor{warningtext}{L3: Zone Isolation}};
     \node[lbl, right=2pt of l3] {\textcolor{otwarning}{\faIcon{circle}}};
-    \node[lvl=otwarning, below=3pt of l3] (l4) {\textcolor{otwarning!70!otdanger}{L4: IT/OT Disconnect}};
+    \node[lvl=otwarning, below=3pt of l3] (l4) {\textcolor{warningtext}{L4: IT/OT Disconnect}};
     \node[lbl, right=2pt of l4] {\textcolor{otwarning!70!otdanger}{\faIcon{circle}}};
     \node[lvl=otdanger, below=3pt of l4] (l5) {\textcolor{otdanger!80!black}{L5: Full Air-Gap}};
     \node[lbl, right=2pt of l5] {\textcolor{otdanger}{\faIcon{circle}}};

@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Repository: https://github.com/industrialcyberschool/notes
 - Published at: https://industrialcyberschool.com/notes/ (GitHub Pages of this repo, under the Industrial Cyber School org domain)
-- Brand: Industrial Cyber School. Colours, fonts and logo follow the brand guide (`brand/BRAND.md` in the course repository); the template maps them onto the colour names the documents use. In running text always write the full name "Industrial Cyber School" (never "ICS School" or "ICS" for the school).
+- Brand: Industrial Cyber School. Colours, fonts and logo follow the Industrial Cyber School brand guide; the template maps them onto the colour names the documents use. In running text always write the full name "Industrial Cyber School" (never "ICS School" or "ICS" for the school).
 - Licence: content CC BY-SA 4.0; the Industrial Cyber School name and logo are excluded.
 
 ## Document Numbering Scheme
@@ -488,9 +488,9 @@ Documents compile with **LuaLaTeX** (`TEX = lualatex` in the Makefile) because t
 ### Series identity macros (otsec-template.sty)
 - `\otsecseries` = "Industrial Cyber School · OT Security Notes" (title page series line)
 - `\otsecpartof` = closing line of every document
-- `\otsecaishort` / `\otsecailong` = AI disclosure, adapted from the channel's canonical copy (title page and poster footer show `\otsecaishort`; do not remove it)
+- `\otsecaishort` / `\otsecailong` = AI disclosure, adapted from the channel's canonical copy (the title page shows `\otsecailong`, the poster footer `\otsecaishort`; do not remove them)
 - `\otsecurl`, `\otsecrepo` = site and repository addresses
-- `pdfauthor` is "Industrial Cyber School"; `pdftitle` is taken from `\maketitlepage` / `\makepostertitle` unless a document sets it.
+- `pdfauthor` is "Industrial Cyber School"; `pdftitle` is the document's own `pdftitle` or the `\maketitlepage` / `\makepostertitle` title, always followed by " - OT Security Notes".
 
 ### Title page
 Graphite background with the brand's grid, the horizontal Industrial Cyber School lockup top left, the site address top right, a Plex Mono "OT SECURITY NOTES" label above the title, and the licence note at the bottom. No other artwork (no shields or "hacker" imagery).

@@ -3,9 +3,9 @@
 %  Include this in your documents with: \usepackage{otsec-template}
 %  Compile with LuaLaTeX (the Makefile does this): the brand fonts are
 %  vendored in templates/fonts/ and loaded with fontspec.
-%  Brand source of truth: Industrial Cyber School brand guide (BRAND.md,
-%  colour tokens in brand/build.py). The name and logo are not covered by
-%  the CC BY-SA 4.0 licence of the content.
+%  Colours, fonts and logo follow the Industrial Cyber School brand guide.
+%  The name and logo are not covered by the CC BY-SA 4.0 licence of the
+%  content.
 % ============================================================================
 
 \NeedsTeXFormat{LaTeX2e}
@@ -50,7 +50,7 @@
 ]
 \renewcommand{\familydefault}{\sfdefault}
 
-% Brand label style: IBM Plex Mono, uppercase, 0.1em tracking (BRAND.md section 4)
+% Brand label style: IBM Plex Mono, uppercase, 0.1em tracking (Industrial Cyber School brand guide)
 \newcommand{\otseclabelfont}{\ttfamily\addfontfeatures{LetterSpace=10}}
 \newcommand{\otseclabel}[1]{{\otseclabelfont\MakeUppercase{#1}}}
 
@@ -129,7 +129,7 @@
 %  COLOR DEFINITIONS
 % ============================================================================
 
-% Industrial Cyber School HMI palette (BRAND.md section 3). Hex values are the
+% Industrial Cyber School HMI palette (brand guide). Hex values are the
 % brand tokens; no other colours. "Grey is normal. Colour means something."
 \definecolor{icsgraphite}{HTML}{15191E}
 \definecolor{icsslate}{HTML}{262D35}
@@ -159,7 +159,8 @@
 
 % Functional colours
 \colorlet{success}{icstealdk}       % detect / defend / OK
-\colorlet{warning}{icsamberdk}      % attention (graphics; amber on light)
+\colorlet{warning}{icsamberdk}      % attention: fills, rules, frames, icons only (never text)
+\colorlet{warningtext}{icsgraphite}% text that the source marks as a warning: amber_dk is never text
 \colorlet{danger}{icsreddk}         % attack / critical
 \colorlet{info}{icsbluedk}          % standards, governance, information
 
@@ -195,7 +196,7 @@
 \newcommand{\otsecurl}{industrialcyberschool.com/notes}
 \newcommand{\otsecrepo}{github.com/industrialcyberschool/notes}
 % AI disclosure, adapted for documents from the channel's canonical copy
-% (brand COPY ai_short / ai_long; planning/06 AI rule 1).
+% (title page: long form; poster footer: short form).
 \newcommand{\otsecaishort}{Produced with AI (Claude) \textperiodcentered\ release approved by a human}
 \newcommand{\otsecailong}{Produced with AI (Claude). Release approved by the maintainer. Sources and errata: \otsecrepo}
 \newcommand{\otsecpartof}{Part of \otsecseries\ \textperiodcentered\ \href{https://\otsecurl/}{\otsecurl}}
@@ -215,8 +216,27 @@
     pdfkeywords={OT security, ICS security, Industrial Cyber School, OT Security Notes},
 }
 % Documents that do not set pdftitle get it from \maketitlepage / \makepostertitle
+% A document's own pdftitle is already a PDF string (UTF-16 octal escapes with a
+% byte-order mark), so the suffix is converted the same way and appended in Lua
+% without its byte-order mark.
+\newcommand{\otsec@appendtitlesuffix}{%
+    \pdfstringdef\otsec@sfx{ - \otsecproduct}%
+    \xdef\@pdftitle{\directlua{
+        local t = token.get_macro("@pdftitle") or ""
+        local s = token.get_macro("otsec@sfx") or ""
+        local bom = string.char(92) .. "376" .. string.char(92) .. "377"
+        if string.sub(t, 1, 8) == bom then
+            if string.sub(s, 1, 8) == bom then s = string.sub(s, 9) else s = "" end
+        elseif string.sub(s, 1, 8) == bom then
+            s = ""
+        end
+        tex.sprint(-2, t .. s)
+    }}%
+}
 \newcommand{\otsec@settitle}[1]{%
-    \ifdefempty{\@pdftitle}{\hypersetup{pdftitle={#1 - \otsecproduct}}}{}%
+    \ifdefempty{\@pdftitle}%
+        {\hypersetup{pdftitle={#1 - \otsecproduct}}}%
+        {\otsec@appendtitlesuffix}%
 }
 
 % ============================================================================
@@ -308,7 +328,7 @@
 
         % AI disclosure (always present)
         \node[anchor=west, text=icssteel, font=\scriptsize]
-            at ([xshift=2.5cm, yshift=-20.3cm]current page.north west) {\otsecaishort};
+            at ([xshift=2.5cm, yshift=-20.3cm]current page.north west) {\otsecailong};
 
         % Bottom rule
         \fill[icsline] ([yshift=2.6cm]current page.south west) rectangle ([yshift=2.63cm]current page.south east);
@@ -371,6 +391,7 @@
     breakable=false,
     colback=warning!5,
     colframe=warning,
+    colbacktitle=highlight,
     coltitle=darkgray,
     fonttitle=\bfseries,
     title={\iconWarning\hspace{0.5em}Warning},
@@ -530,7 +551,7 @@
 
 \newcommand{\riskcritical}{\tikz\node[fill=danger, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{CRITICAL};\hspace{0.3em}}
 \newcommand{\riskhigh}{\tikz\node[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{HIGH};\hspace{0.3em}}
-\newcommand{\riskmedium}{\tikz\node[fill=warning, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{MEDIUM};\hspace{0.3em}}
+\newcommand{\riskmedium}{\tikz\node[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{MEDIUM};\hspace{0.3em}}
 \newcommand{\risklow}{\tikz\node[fill=success, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{LOW};\hspace{0.3em}}
 
 % ============================================================================
@@ -539,7 +560,7 @@
 
 \newcommand{\slone}{\tikz\node[fill=success, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 1};}
 \newcommand{\sltwo}{\tikz\node[fill=info, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 2};}
-\newcommand{\slthree}{\tikz\node[fill=warning, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 3};}
+\newcommand{\slthree}{\tikz\node[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 3};}
 \newcommand{\slfour}{\tikz\node[fill=danger, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 4};}
 
 % ============================================================================
@@ -550,7 +571,7 @@
 \newcommand{\zoneone}{\tikz\node[fill=zone1, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 1};}
 \newcommand{\zonetwo}{\tikz\node[fill=zone2, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 2};}
 \newcommand{\zonethree}{\tikz\node[fill=zone3, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 3};}
-\newcommand{\zonedmz}{\tikz\node[fill=zone35, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{DMZ};}
+\newcommand{\zonedmz}{\tikz\node[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{DMZ};}
 \newcommand{\zonefour}{\tikz\node[fill=zone4, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 4/5};}
 
 \endinput

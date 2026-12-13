@@ -78,7 +78,7 @@ Figure~\ref{fig:timeline} shows the most significant publicly known OT/ICS incid
     evt/.style={circle, fill=#1, draw=white, thick, minimum size=0.28cm, inner sep=0pt},
     lbl/.style={rectangle, rounded corners=2pt, draw=#1, fill=#1!10, thick,
                 text width=1.85cm, align=center, font=\scriptsize, inner sep=2pt},
-    stem/.style={thin, gray!70}
+    stem/.style={thin, mediumgray!70}
 ]
     % Axis
     \draw[very thick, otprimary, ->, >=stealth] (-0.4,0) -- (14.8,0);
@@ -239,7 +239,7 @@ Not every ``OT incident'' involves manipulation of control systems. Figure~\ref{
         \node[tag=\c] (t\n) at (0,\y) {\n};
         \node[lvl=\c, anchor=west] (l\n) at (0.5,\y) {\textbf{\t}\\\d};
         \node[exbox, anchor=west] at (6.9,\y) {\textit{Examples:} \e};
-        \draw[->, >=stealth, thick, gray] (l\n.east) -- ++(0.4,0);
+        \draw[->, >=stealth, thick, mediumgray] (l\n.east) -- ++(0.4,0);
     }
     \draw[->, >=stealth, very thick, otprimary] (-0.7,-5.4) -- (-0.7,0.6)
         node[midway, rotate=90, above, font=\footnotesize\bfseries] {Increasing OT impact};

@@ -256,7 +256,11 @@
 %  Only TikZ annotations and footer chrome use \scriptsize.
 % ============================================================================
 
-\AtBeginDocument{\small}
+% Posters that fall short of the 85 % fill check can enlarge their body text a
+% little, e.g. \posterbodysize{8.5pt}{10.3pt} in the preamble (\small is 8pt/9.5pt).
+\newcommand{\otsec@posterbody}{\small}
+\newcommand{\posterbodysize}[2]{\renewcommand{\otsec@posterbody}{\fontsize{#1}{#2}\selectfont}}
+\AtBeginDocument{\otsec@posterbody}
 
 % ============================================================================
 %  TIKZ COLOR ALIASES FOR POSTER DIAGRAMS
