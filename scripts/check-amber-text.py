@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Fail if amber is used as a text colour in the LaTeX sources.
 
-Industrial Cyber School brand rule: amber_dk (`warning`, `otwarning`, `zone35`)
+Industrial Cyber School brand rule: amber_dk (`warning`, `otwarning`, `zone35`, raw `icsamberdk`)
 is for graphics only (fills, rules, frames, icons) and never for text, and the
-bright amber `highlight` is unreadable as text on white. Text that the sources
+bright amber (`highlight`, raw `icsamber`) is unreadable as text on white. Text that the sources
 mark as a warning uses `warningtext`.
 
 Checked patterns (comments are ignored):
@@ -25,7 +25,7 @@ import re
 import sys
 from pathlib import Path
 
-AMBER = r"(?:ot)?warning(?!text)(?:![\w!.]+)?|zone35(?:![\w!.]+)?|highlight(?:![\w!.]+)?"
+AMBER = r"(?:ot)?warning(?!text)(?:![\w!.]+)?|zone35(?:![\w!.]+)?|highlight(?:![\w!.]+)?|icsamber(?:dk)?(?:![\w!.]+)?"
 AMBER_RE = re.compile(rf"^\s*(?:{AMBER})\s*$")
 
 

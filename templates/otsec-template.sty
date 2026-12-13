@@ -250,10 +250,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 
-% Section shown in the header: the first section that starts on the page
-% (\FirstMark), or, when none starts on it, the section carried over from the
-% previous page (FirstMark falls back to the top mark). \leftmark would show
-% the last section started on the page instead.
+% Running header, house convention (dictionary style): the header names the
+% FIRST section that starts on the page (\FirstMark{2e-left}); on a page where
+% no section starts, it names the section carried over from the previous page
+% (FirstMark then falls back to the top mark). So when a section starts part-way
+% down a page, the header already names it. Do not change this to \leftmark
+% (last section on the page) or \TopMark (section in force at the top).
 \newcommand{\otsec@headmark}{\FirstMark{2e-left}}
 
 % Header: graphite bar, section name left, small mark + series label right
@@ -306,16 +308,19 @@
         \node[anchor=east, text=icspaper, font=\small\ttfamily]
             at ([xshift=-2.5cm, yshift=-2.975cm]current page.north east) {\href{https://\otsecurl/}{\textcolor{icspaper}{\otsecurl}}};
 
+        % Text column: the nodes with inner sep=0pt are shifted by the default
+        % inner sep (0.3333em of the normal size, 3.64pt), so every title-page
+        % line starts at 2.5cm + 3.64pt, like the nodes with the default inner sep
         % Series label
         \node[anchor=south west, text=icssteel, font=\small, inner sep=0pt]
-            at ([xshift=2.5cm, yshift=-8cm]current page.north west) {\otseclabel{\otsecproduct}};
+            at ([xshift=2.5cm+0.3333em, yshift=-8cm]current page.north west) {\otseclabel{\otsecproduct}};
 
         % Short steel rule
-        \fill[icssteel] ([xshift=2.5cm, yshift=-8.3cm]current page.north west) rectangle ([xshift=4.5cm, yshift=-8.4cm]current page.north west);
+        \fill[icssteel] ([xshift=2.5cm+0.3333em, yshift=-8.3cm]current page.north west) rectangle ([xshift=4.5cm+0.3333em, yshift=-8.4cm]current page.north west);
 
         % Title
         \node[anchor=north west, text=icspaper, font=\fontsize{32}{38}\selectfont\bfseries, text width=14cm, align=flush left, inner sep=0pt]
-            at ([xshift=2.5cm, yshift=-8.9cm]current page.north west) {\raggedright #1};
+            at ([xshift=2.5cm+0.3333em, yshift=-8.9cm]current page.north west) {\raggedright #1};
 
         % Subtitle
         \node[anchor=west, text=icssteel, font=\Large, text width=14cm]
@@ -337,8 +342,7 @@
             at ([xshift=2.5cm, yshift=-19.3cm]current page.north west) {Contributors: #5};
 
         % AI disclosure (always present)
-        % inner sep 0 and xshift 2.5cm + the default inner sep (0.3333em of the
-        % \small line above), so the left edge lines up with the other lines
+        % inner sep 0 and xshift 2.5cm + 0.3333em: same text column as above
         \node[anchor=north west, text=icssteel, font=\scriptsize, inner sep=0pt,
               text width=\dimexpr\paperwidth-5cm\relax, align=left]
             at ([xshift=2.5cm+0.3333em, yshift=-20.05cm]current page.north west) {\otsecailong};
