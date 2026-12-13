@@ -27,14 +27,14 @@ OT Security Notes are part of **[Industrial Cyber School](https://industrialcybe
 This repository contains the **LaTeX sources** of the notes; the PDFs are built by CI and published at
 [industrialcyberschool.com/notes](https://industrialcyberschool.com/notes/).
 
-The documents provide clear, vendor-neutral educational content on **Operational Technology (OT)** and **Industrial Control System (ICS)** security for security professionals, engineers and students. Topics range from foundational concepts like the Purdue Model to incident response and security assessments. The series references established standards including **IEC 62443** and **NIST SP 800-82**, and real-world case studies. Every document is **under 10 pages** and comes with a **one-page poster** (cheat sheet).
+The documents provide clear, vendor-neutral educational content on **Operational Technology (OT)** and **Industrial Control System (ICS)** security for security professionals, engineers and students. Topics range from foundational concepts like the Purdue Model to incident response and security assessments. The series references established standards including **IEC 62443** and **NIST SP 800-82**, and real-world case studies. Every document is **at most 10 pages** and comes with a **one-page poster** (cheat sheet).
 
 | | |
 |:---|:---|
 | **Vendor-neutral** | Concepts and standards, not products |
 | **Standards-based** | IEC 62443, NIST SP 800-82, NERC CIP, NIS2, CRA and more |
 | **Case studies** | Stuxnet, TRITON, the attacks on Ukraine's grid |
-| **Open licence** | CC BY-SA 4.0 (the Industrial Cyber School name and logo are excluded) |
+| **Open licence** | Content CC BY-SA 4.0, code MIT (the Industrial Cyber School name and logo are excluded) |
 
 ---
 
@@ -237,12 +237,12 @@ PDF.js is pinned at 3.11.174; it is affected by CVE-2024-4367, which the viewer 
 
 ## How these notes are made
 
-> Produced with AI (Claude). Release approved by the maintainer, Matthias Niedermaier. The notes are provided on a best-effort basis without any guarantee of correctness or completeness: verify critical information against the cited standards and official sources before you apply it in production environments. Found a mistake? [Open an issue](https://github.com/industrialcyberschool/notes/issues).
+> Produced with AI (Claude). Release approved by the maintainer, Matthias Niedermaier. The notes are provided on a best-effort basis without any guarantee of correctness or completeness: verify critical information against the cited standards and official sources before you apply it in production environments. Sources: this repository. Found a mistake? Corrections for all Industrial Cyber School material are collected in one place: [industrialcyberschool.com/errata](https://industrialcyberschool.com/errata/).
 
 ---
 
 <div align="center">
 
-**[Browse documents](https://industrialcyberschool.com/notes/)** · **[Industrial Cyber School](https://industrialcyberschool.com/)** · **[Report issue](https://github.com/industrialcyberschool/notes/issues)** · **[Request document](https://github.com/industrialcyberschool/notes/issues/new?template=new-document-request.yml)**
+**[Browse documents](https://industrialcyberschool.com/notes/)** · **[Industrial Cyber School](https://industrialcyberschool.com/)** · **[Errata](https://industrialcyberschool.com/errata/)** · **[Request document](https://github.com/industrialcyberschool/notes/issues/new?template=new-document-request.yml)**
 
 </div>

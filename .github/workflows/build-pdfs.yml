@@ -28,6 +28,9 @@ jobs:
             latexmk \
             poppler-utils
 
+      - name: Check brand colour rule (amber is never text)
+        run: python3 scripts/check-amber-text.py
+
       - name: Build all PDFs
         run: make parallel
 

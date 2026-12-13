@@ -489,7 +489,7 @@ Documents compile with **LuaLaTeX** (`TEX = lualatex` in the Makefile) because t
 - `\otsecseries` = "Industrial Cyber School · OT Security Notes" (title page series line)
 - `\otsecpartof` = closing line of every document
 - `\otsecaishort` / `\otsecailong` = AI disclosure, adapted from the channel's canonical copy (the title page shows `\otsecailong`, the poster footer `\otsecaishort`; do not remove them)
-- `\otsecurl`, `\otsecrepo` = site and repository addresses
+- `\otsecurl`, `\otsecrepo`, `\otsecerrata` = site, repository (sources) and errata addresses; corrections go to the one Industrial Cyber School errata page (industrialcyberschool.com/errata), not to this repository's issues
 - `pdfauthor` is "Industrial Cyber School"; `pdftitle` is the document's own `pdftitle` or the `\maketitlepage` / `\makepostertitle` title, always followed by " - OT Security Notes".
 
 ### Title page

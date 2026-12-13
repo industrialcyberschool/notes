@@ -131,6 +131,12 @@ check-poster-fill:
 	fi
 
 # Check for documents missing posters
+# Brand rule: amber is never a text colour (fails on any finding)
+.PHONY: check-amber-text
+check-amber-text:
+	@echo "$(PURPLE)[CHECK]$(NC) Checking for amber used as text..."
+	@python3 scripts/check-amber-text.py
+
 .PHONY: check-missing-posters
 check-missing-posters:
 	@echo "$(PURPLE)[CHECK]$(NC) Checking for documents missing posters..."
@@ -274,6 +280,7 @@ help:
 	@echo "$(CYAN)Validation Targets:$(NC)"
 	@echo "  check-poster-fill    Check poster content fill (>= 85%)"
 	@echo "  check-missing-posters Find documents without poster.tex"
+	@echo "  check-amber-text     Fail if amber is used as a text colour (brand rule)"
 	@echo ""
 	@echo "$(CYAN)Utility Targets:$(NC)"
 	@echo "  clean            Remove auxiliary files"

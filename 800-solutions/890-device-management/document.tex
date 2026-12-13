@@ -111,7 +111,7 @@ Directory services provide centralized authentication and authorization. In OT e
 \node[box, fill=otsuccess!20] (scada) at (2,-1) {SCADA\\Servers};
 
 % Arrows
-\draw[arrow, otwarning] (entdc) -- (rodc) node[midway, left, font=\scriptsize] {Replication};
+\draw[arrow, otwarning] (entdc) -- (rodc) node[midway, left, text=warningtext, font=\scriptsize] {Replication};
 \draw[arrow, otsuccess] (rodc) -- (hmi) node[midway, left, font=\scriptsize] {Auth};
 \draw[arrow, otsuccess] (rodc) -- (scada);
 \end{tikzpicture}

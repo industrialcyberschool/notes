@@ -22,7 +22,7 @@ html_escape() { sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g'; }
 
 cat > "$OUT" << HTMLEOF
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
@@ -52,7 +52,7 @@ cat > "$OUT" << HTMLEOF
 <div class="label">Free · ${PDF_COUNT} documents · ${POSTER_COUNT} posters · CC BY-SA 4.0</div>
 <h1>OT security <span class="amber">notes</span></h1>
 <p class="lead">Short, vendor-neutral PDFs on industrial control system security: fundamentals, standards, protocols, architecture,
-threats, detection, incident response and assessments. Each document is under 10 pages and comes with a one-page poster.</p>
+threats, detection, incident response and assessments. Each document is at most 10 pages long and comes with a one-page poster.</p>
 <div class="btns"><a class="btn primary" href="ot-security-notes-all.zip" download>Download all (ZIP)</a><a class="btn" href="${REPO}">Source on GitHub</a></div>
 </div></section>
 <div class="wrap">
@@ -114,7 +114,7 @@ cat >> "$OUT" << HTMLEOF
 </div>
 <div class="note"><strong>How these notes are made.</strong> Produced with AI (Claude). Release approved by the maintainer, Matthias Niedermaier.
 They are provided on a best-effort basis: verify critical information against the cited standards and sources before you rely on it.
-Found a mistake? <a href="${REPO}/issues">Report it on GitHub</a> or <a href="${REPO}/issues/new?template=new-document-request.yml">request a document</a>.</div>
+Sources: <a href="${REPO}">${REPO#https://}</a>. Found a mistake? See and report it on the <a href="/errata/">errata page</a>, the one place for corrections to all Industrial Cyber School material. Missing a topic? <a href="${REPO}/issues/new?template=new-document-request.yml">Request a document</a>.</div>
 <p class="muted">Last updated: ${UPDATED}</p>
 </div>
 </main>
