@@ -199,7 +199,8 @@
 % AI disclosure, adapted for documents from the channel's canonical copy
 % (title page: long form; poster footer: short form).
 \newcommand{\otsecaishort}{Produced with AI (Claude) \textperiodcentered\ release approved by a human}
-\newcommand{\otsecailong}{Produced with AI (Claude). Release approved by the maintainer. Sources: \otsecrepo\ \textperiodcentered\ Errata: \otsecerrata}
+% Two lines (\\): use it only where line breaks are allowed (align=left node, center, ...)
+\newcommand{\otsecailong}{Produced with AI (Claude). Release approved by the maintainer.\\Sources: \otsecrepo\ \textperiodcentered\ Errata: \otsecerrata}
 \newcommand{\otsecpartof}{Part of \otsecseries\ \textperiodcentered\ \href{https://\otsecurl/}{\otsecurl}}
 
 % ============================================================================
@@ -247,12 +248,24 @@
 \pagestyle{fancy}
 \fancyhf{}
 
+% Section shown in the header: the one in force at the top of the page
+% (\TopMark), not the last one started on it (\leftmark). Before the first
+% section there is no top mark yet, so the first mark on the page is used.
+% Known limit: a section that starts exactly at the top of a page (by a natural
+% page break) shows the previous section on that page.
+\newcommand{\otsec@headmark}{%
+  \sbox\z@{\TopMark{2e-left}}%
+  \ifdim\wd\z@=\z@\FirstMark{2e-left}\else\TopMark{2e-left}\fi}
+% Clear the mark after the contents (every document has \tableofcontents\newpage),
+% so the page after it shows its first section, not "Contents".
+\AddToHook{cmd/tableofcontents/after}{\markboth{}{}}
+
 % Header: graphite bar, section name left, small mark + series label right
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{%
     \begin{tikzpicture}[remember picture, overlay]
         \fill[primary] (current page.north west) rectangle ([yshift=-1.2cm]current page.north east);
-        \node[anchor=west, text=icspaper, font=\small\bfseries] at ([xshift=2.5cm, yshift=-0.6cm]current page.north west) {\leftmark};
+        \node[anchor=west, text=icspaper, font=\small\bfseries] at ([xshift=2.5cm, yshift=-0.6cm]current page.north west) {\otsec@headmark};
         \node[anchor=east, inner sep=0pt] (otsecmark) at ([xshift=-2.5cm, yshift=-0.6cm]current page.north east) {\includegraphics[height=0.62cm]{mark-small-dark.pdf}};
         \node[anchor=east, text=icssteel, font=\scriptsize] at ([xshift=-0.25cm]otsecmark.west) {\otseclabel{\otsecproduct}};
     \end{tikzpicture}
@@ -328,8 +341,9 @@
             at ([xshift=2.5cm, yshift=-19.3cm]current page.north west) {Contributors: #5};
 
         % AI disclosure (always present)
-        \node[anchor=west, text=icssteel, font=\scriptsize]
-            at ([xshift=2.5cm, yshift=-20.3cm]current page.north west) {\otsecailong};
+        \node[anchor=north west, text=icssteel, font=\scriptsize, inner sep=0pt,
+              text width=\dimexpr\paperwidth-5cm\relax, align=left]
+            at ([xshift=2.5cm, yshift=-20.05cm]current page.north west) {\otsecailong};
 
         % Bottom rule
         \fill[icsline] ([yshift=2.6cm]current page.south west) rectangle ([yshift=2.63cm]current page.south east);

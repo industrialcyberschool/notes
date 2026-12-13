@@ -15,7 +15,8 @@ Checked patterns (comments are ignored):
      or a node on a path drawn in amber (\\draw[otwarning] ... node {label}),
      without an explicit text= colour, and with text in it
   5. a TikZ style that passes its argument to the text (bare #1, text=#1,
-     color=#1) used with an amber argument, without a text= override
+     color=#1) used with an amber argument, without a text= override, on a
+     node or on a path that carries node labels (\\draw[flowline=highlight])
 
 Usage: check-amber-text.py [files or directories ...]   (default: the repo)
 Exit status 1 if anything is found.
@@ -125,7 +126,13 @@ def check_file(path, base_styles=(frozenset(), frozenset())):
             k = stmt.index("[")
             o, _ = balanced(stmt, k, "[", "]")
             path_opts = split_top(o)
-        path_amber = any(is_amber(o) for o in path_opts) and kind != "node"
+        def passes_amber(o):
+            sm = re.match(rf"([A-Za-z][\w ]*)\s*=\s*({AMBER})$", o)
+            return bool(sm) and sm.group(1).strip() in text_styles
+
+        # a path drawn in amber, directly, through an amber style, or through a
+        # style that takes an amber argument (\draw[flowline=highlight] ...)
+        path_amber = any(is_amber(o) or passes_amber(o) for o in path_opts) and kind != "node"
         # nodes: the statement itself if \node, plus every "node[...]{...}" on a path
         nodes = []
         if kind == "node":
@@ -157,9 +164,8 @@ def check_file(path, base_styles=(frozenset(), frozenset())):
                 hit(m.start(), f"node label inherits the amber path colour ({content.strip()[:40]!r})")
             else:
                 for o in opts:
-                    sm = re.match(rf"([A-Za-z][\w ]*)\s*=\s*({AMBER})$", o)
-                    if sm and sm.group(1).strip() in text_styles:
-                        hit(m.start(), f"style '{sm.group(1).strip()}' passes amber to text ({content.strip()[:40]!r})")
+                    if passes_amber(o):
+                        hit(m.start(), f"style '{o.split('=')[0].strip()}' passes amber to text ({content.strip()[:40]!r})")
     return hits
 
 

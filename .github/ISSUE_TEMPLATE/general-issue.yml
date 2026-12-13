@@ -37,12 +37,12 @@ body:
   - type: textarea
     id: steps
     attributes:
-      label: Steps to Reproduce (for bugs)
-      description: If this is a bug, how can we reproduce it?
+      label: Steps to Reproduce (for build or template problems)
+      description: How can we reproduce it? Mistakes in what a note says go to the errata form, not here.
       placeholder: |
-        1. Build document X
-        2. Open PDF
-        3. See error on page Y
+        1. Run `make 200-modbus` (or the CI job)
+        2. LaTeX stops with error ... / the PDF layout breaks on page Y
+        3. TeX Live version, OS, or Docker image used
     validations:
       required: false
 
