@@ -1,14 +1,18 @@
-# Makefile for OT Security Learning Documents
-# ============================================
+# Makefile for Industrial Cyber School - OT Security Notes
+# ========================================================
 
 # Configuration
-TEX = pdflatex
+# LuaLaTeX: the brand fonts (templates/fonts/) are loaded with fontspec
+TEX = lualatex
 TEXFLAGS = -interaction=nonstopmode -halt-on-error
 BUILD_DIR = build
 TEMPLATE_DIR = templates
 SKELETON_DIR = $(TEMPLATE_DIR)/skeleton
 STYLE_FILE = $(TEMPLATE_DIR)/otsec-template.sty
 POSTER_STYLE = $(TEMPLATE_DIR)/otsec-poster.sty
+# Search paths, relative to a document folder (category/XXX-topic/):
+# the document folder first, then templates/, templates/brand/ (logos) and templates/fonts/
+TEXENV = TEXINPUTS=".:../../$(TEMPLATE_DIR):../../$(TEMPLATE_DIR)/brand:../../$(TEMPLATE_DIR)/fonts:$$TEXINPUTS" TTFONTS="../../$(TEMPLATE_DIR)/fonts:$$TTFONTS" OPENTYPEFONTS="../../$(TEMPLATE_DIR)/fonts:$$OPENTYPEFONTS"
 
 # Category folders
 CATEGORIES := 000-fundamentals 100-standards 200-protocols 300-architecture 400-threats 500-monitoring 600-incident-response 700-assessments 800-solutions
@@ -58,9 +62,9 @@ $(TOPICS): %: $(STYLE_FILE)
 	fi
 	@echo "$(CYAN)[BUILD]$(NC) $(DOC_PATH)"
 	@mkdir -p $(BUILD_DIR)/$(DOC_PATH)
-	@(cd $(DOC_PATH) && TEXINPUTS="../../$(TEMPLATE_DIR):$$TEXINPUTS" $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex > /dev/null 2>&1) || \
-		(echo "$(RED)[ERROR]$(NC) First pass failed for $(DOC_PATH)"; cd $(DOC_PATH) && TEXINPUTS="../../$(TEMPLATE_DIR):$$TEXINPUTS" $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex; exit 1)
-	@(cd $(DOC_PATH) && TEXINPUTS="../../$(TEMPLATE_DIR):$$TEXINPUTS" $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex > /dev/null 2>&1) || \
+	@(cd $(DOC_PATH) && $(TEXENV) $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex > /dev/null 2>&1) || \
+		(echo "$(RED)[ERROR]$(NC) First pass failed for $(DOC_PATH)"; cd $(DOC_PATH) && $(TEXENV) $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex; exit 1)
+	@(cd $(DOC_PATH) && $(TEXENV) $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex > /dev/null 2>&1) || \
 		(echo "$(RED)[ERROR]$(NC) Second pass failed for $(DOC_PATH)"; exit 1)
 	@mv $(BUILD_DIR)/$(DOC_PATH)/document.pdf $(DOC_PATH)/$@.pdf
 	@echo "$(GREEN)[DONE]$(NC) Generated $(DOC_PATH)/$@.pdf"
@@ -82,9 +86,9 @@ poster-%: $(STYLE_FILE) $(POSTER_STYLE)
 	fi
 	@echo "$(PURPLE)[POSTER]$(NC) $(DOC_PATH)"
 	@mkdir -p $(BUILD_DIR)/$(DOC_PATH)
-	@(cd $(DOC_PATH) && TEXINPUTS="../../$(TEMPLATE_DIR):$$TEXINPUTS" $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) poster.tex > /dev/null 2>&1) || \
-		(echo "$(RED)[ERROR]$(NC) First pass failed for poster $(DOC_PATH)"; cd $(DOC_PATH) && TEXINPUTS="../../$(TEMPLATE_DIR):$$TEXINPUTS" $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) poster.tex; exit 1)
-	@(cd $(DOC_PATH) && TEXINPUTS="../../$(TEMPLATE_DIR):$$TEXINPUTS" $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) poster.tex > /dev/null 2>&1) || \
+	@(cd $(DOC_PATH) && $(TEXENV) $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) poster.tex > /dev/null 2>&1) || \
+		(echo "$(RED)[ERROR]$(NC) First pass failed for poster $(DOC_PATH)"; cd $(DOC_PATH) && $(TEXENV) $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) poster.tex; exit 1)
+	@(cd $(DOC_PATH) && $(TEXENV) $(TEX) $(TEXFLAGS) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) poster.tex > /dev/null 2>&1) || \
 		(echo "$(RED)[ERROR]$(NC) Second pass failed for poster $(DOC_PATH)"; exit 1)
 	@mv $(BUILD_DIR)/$(DOC_PATH)/poster.pdf $(DOC_PATH)/$*-poster.pdf
 	@echo "$(GREEN)[DONE]$(NC) Generated $(DOC_PATH)/$*-poster.pdf"
@@ -154,8 +158,8 @@ verbose-%:
 	fi
 	@echo "$(CYAN)[BUILD]$(NC) $(DOC_PATH) (verbose)"
 	@mkdir -p $(BUILD_DIR)/$(DOC_PATH)
-	cd $(DOC_PATH) && TEXINPUTS="../../$(TEMPLATE_DIR):$$TEXINPUTS" $(TEX) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex
-	cd $(DOC_PATH) && TEXINPUTS="../../$(TEMPLATE_DIR):$$TEXINPUTS" $(TEX) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex
+	cd $(DOC_PATH) && $(TEXENV) $(TEX) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex
+	cd $(DOC_PATH) && $(TEXENV) $(TEX) -output-directory=../../$(BUILD_DIR)/$(DOC_PATH) document.tex
 	@mv $(BUILD_DIR)/$(DOC_PATH)/document.pdf $(DOC_PATH)/$*.pdf
 	@echo "$(GREEN)[DONE]$(NC) Generated $(DOC_PATH)/$*.pdf"
 
@@ -251,7 +255,7 @@ new:
 # Help
 .PHONY: help
 help:
-	@echo "OT Security Learning Documents - Makefile"
+	@echo "Industrial Cyber School - OT Security Notes - Makefile"
 	@echo "=========================================="
 	@echo ""
 	@echo "$(CYAN)Usage:$(NC) make [target]"

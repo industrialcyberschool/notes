@@ -1,5 +1,5 @@
 % ============================================================================
-%  OT Risk Assessment - OT Security Learning Resource
+%  OT Risk Assessment - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -28,7 +28,7 @@
 \maketitlepage
     {OT Risk Assessment}
     {Assessing Cybersecurity Risk in Industrial Environments}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 700 \quad|\quad December 2026}
     {Matthias Niedermaier}
 
@@ -210,7 +210,7 @@ A risk matrix combines likelihood and consequence into a single rating that can 
     cell/.style={rectangle, draw=white, line width=1pt, minimum width=2cm, minimum height=1cm, font=\small\bfseries, text=white},
     lbl/.style={font=\small, align=center},
 ]
-    \def\rcL{otsuccess}\def\rcM{otwarning!55}\def\rcH{orange!90!red}\def\rcC{otdanger!85!black}
+    \def\rcL{otsuccess}\def\rcM{otwarning!55}\def\rcH{otdanger!60!otwarning}\def\rcC{otdanger!85!black}
     \def\rxL{white}\def\rxM{otprimary}\def\rxH{white}\def\rxC{white}
     \def\rtL{Low}\def\rtM{Medium}\def\rtH{High}\def\rtC{Critical}
     % Ratings: rows = likelihood 1..5 (bottom to top), cols = consequence 1..5
@@ -391,7 +391,7 @@ Prioritize controls that:
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

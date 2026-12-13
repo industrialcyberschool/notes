@@ -3,7 +3,12 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Overview
-A collection of LaTeX documents covering Operational Technology (OT) and Industrial Control System (ICS) security topics. Documents use a shared template for consistent styling.
+**Industrial Cyber School · OT Security Notes**: a collection of LaTeX documents covering Operational Technology (OT) and Industrial Control System (ICS) security topics. Documents use a shared template for consistent styling.
+
+- Repository: https://github.com/industrialcyberschool/notes
+- Published at: https://industrialcyberschool.com/notes/ (GitHub Pages of this repo, under the Industrial Cyber School org domain)
+- Brand: Industrial Cyber School. Colours, fonts and logo follow the brand guide (`brand/BRAND.md` in the course repository); the template maps them onto the colour names the documents use. In running text always write the full name "Industrial Cyber School" (never "ICS School" or "ICS" for the school).
+- Licence: content CC BY-SA 4.0; the Industrial Cyber School name and logo are excluded.
 
 ## Document Numbering Scheme
 Documents are organized by category using three-digit numbers:
@@ -119,7 +124,7 @@ Documents are auto-detected by the Makefile. Run `make list` to see all availabl
 
 ## Project Structure
 ```
-OTsecNotes/
+notes/
 ├── 000-fundamentals/         # Category folders contain documents
 │   ├── 001-it-vs-ot/
 │   │   ├── document.tex
@@ -139,12 +144,18 @@ OTsecNotes/
 ├── templates/
 │   ├── otsec-template.sty    # Shared LaTeX style - ALL docs use this
 │   ├── otsec-poster.sty      # Poster template - loads otsec-template.sty
+│   ├── fonts/                # Barlow + IBM Plex Mono (SIL OFL 1.1, licences included)
+│   ├── brand/                # Industrial Cyber School logo + small mark (PDF, from the brand SVGs)
 │   └── skeleton/             # document.tex / poster.tex used by `make new`
 ├── scripts/
 │   ├── check-poster-fill.py  # Poster fill check (CI + make check-poster-fill)
 │   ├── generate-search-index.sh  # Website full-text search index
 │   └── generate-index.sh     # Website index.html (called by CI deploy job)
-├── pages/viewer.html         # Website PDF viewer
+├── pages/                    # Website files copied to the site root by CI
+│   ├── viewer.html           # PDF viewer (PDF.js, served from the site)
+│   ├── favicon.*, apple-touch-icon.png
+│   └── assets/               # notes.css, index.js, viewer.js, logo, woff2 fonts,
+│                             # vendor/ (Fuse.js, PDF.js; Apache-2.0, licences included)
 ├── .github/workflows/
 │   └── build-pdfs.yml        # GitHub Actions CI/CD
 ├── Makefile                  # Build system
@@ -165,7 +176,7 @@ When using TikZ figures with `[H]` placement, add at the document preamble:
 \maketitlepage
     {Document Title}
     {Subtitle description}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document XXX \quad|\quad January 2026}
     {Matthias Niedermaier}
 ```
@@ -174,10 +185,10 @@ When using TikZ figures with `[H]` placement, add at the document preamble:
 
 ### Available Boxes
 - `\begin{infobox}` - Blue info box (use in Introduction)
-- `\begin{warningbox}` - Yellow warning box (risks, cautions)
+- `\begin{warningbox}` - Amber warning box (risks, cautions)
 - `\begin{dangerbox}` - Red critical/danger box (critical warnings)
-- `\begin{successbox}` - Green key point box (recommendations)
-- `\begin{tipbox}` - Cyan tip box (helpful hints)
+- `\begin{successbox}` - Teal key point box (recommendations)
+- `\begin{tipbox}` - Grey tip box (helpful hints)
 - `\begin{definitionbox}{Title}` - Definition with custom title (use in Summary)
 - `\begin{conceptbox}{Title}` - Concept explanation box
 - `\begin{quotebox}` - Gray quote box
@@ -445,7 +456,7 @@ Each document should have:
 4. Main content sections with figures and tables
 5. Summary section with `definitionbox` titled "Key Takeaways"
 6. Further Reading section
-7. Footer: `\textit{Part of the OT Security Learning Series}`
+7. Footer: `\textit{\otsecpartof}` (renders "Part of Industrial Cyber School · OT Security Notes · industrialcyberschool.com/notes")
 8. A companion `poster.tex` cheat sheet (see Poster Template section)
 
 ### Summary Section Template
@@ -465,35 +476,43 @@ Each document should have:
 ```latex
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 ```
 
 ## Design Notes
 
-### Title Page Logo
-The title page features a shield with gear icon (top right) representing industrial security. This is defined in otsec-template.sty.
+### Build engine and fonts
+Documents compile with **LuaLaTeX** (`TEX = lualatex` in the Makefile) because the brand fonts are not in TeX Live: Barlow (text) and IBM Plex Mono (code, numbers, labels) are vendored in `templates/fonts/` and loaded with `fontspec`. The Makefile puts `templates/`, `templates/brand/` and `templates/fonts/` on the search paths. Do not add `fontenc`/`inputenc`, and do not switch back to pdfLaTeX.
 
-### Colors
-- Primary: `#0F172A` (dark navy) - Headers, main text
-- Accent: `#0EA5E9` (cyan) - Links, highlights
-- Success: `#10B981` (green) - Positive/recommendations
-- Warning: `#F59E0B` (amber) - Cautions
-- Danger: `#EF4444` (red) - Critical warnings
-- Info: `#3B82F6` (blue) - Information
+### Series identity macros (otsec-template.sty)
+- `\otsecseries` = "Industrial Cyber School · OT Security Notes" (title page series line)
+- `\otsecpartof` = closing line of every document
+- `\otsecaishort` / `\otsecailong` = AI disclosure, adapted from the channel's canonical copy (title page and poster footer show `\otsecaishort`; do not remove it)
+- `\otsecurl`, `\otsecrepo` = site and repository addresses
+- `pdfauthor` is "Industrial Cyber School"; `pdftitle` is taken from `\maketitlepage` / `\makepostertitle` unless a document sets it.
+
+### Title page
+Graphite background with the brand's grid, the horizontal Industrial Cyber School lockup top left, the site address top right, a Plex Mono "OT SECURITY NOTES" label above the title, and the licence note at the bottom. No other artwork (no shields or "hacker" imagery).
+
+### Colours
+Only the Industrial Cyber School palette ("grey is normal, colour means something"). The template defines the brand tokens as `icsgraphite`, `icsslate`, `icsline`, `icsgrid`, `icssteel`, `icsmuted`, `icspanel`, `icspaper`, `icsamber`, `icsamberdk`, `icsred`, `icsreddk`, `icsteal`, `icstealdk`, `icstealbg`, `icsblue`, `icsbluedk`, and maps the semantic names documents use onto them (on white paper the `_dk` variants carry colour):
+- `primary` graphite `#15191E` (title page, header, headings); `secondary` slate `#262D35`
+- `accent` muted `#5A6672` (neutral structure: rules, diagram lines); `highlight` amber `#FFB000` (the one thing to look at)
+- `success` teal_dk `#0E7568` (detect / defend / OK); `danger` red_dk `#B3262B` (attack / critical)
+- `warning` amber_dk `#A86F00` (graphics; avoid it for small text, 3.9:1 on white); `info` blue_dk `#2F64B5` (standards, governance, links)
+- Never use raw xcolor names (`red`, `blue`, `orange`, `gray`, ...) in documents; use the semantic names above.
 
 ### Zone Colors (Purdue Model)
-- Zone 0: `#7C3AED` (purple)
-- Zone 1: `#2563EB` (blue)
-- Zone 2: `#0891B2` (teal)
-- Zone 3: `#059669` (green)
-- Zone 3.5/DMZ: `#D97706` (orange)
-- Zone 4/5: `#DC2626` (red)
+OT levels are a grey ramp, labelled in every diagram; the DMZ is the boundary that matters; enterprise IT is blue:
+- Zone 0: graphite `#15191E` · Zone 1: slate `#262D35` · Zone 2: line `#333C46` · Zone 3: muted `#5A6672`
+- Zone 3.5/DMZ: amber_dk `#A86F00`
+- Zone 4/5: blue_dk `#2F64B5`
 
 ## GitHub Actions
 - Builds PDFs and posters on push to main; fails if any document/poster does not build, a document exceeds 10 pages, or a poster exceeds 1 page (poster fill < 85% only warns)
 - Uploads as artifacts (30 day retention)
-- Deploys to GitHub Pages with index page
+- Deploys to GitHub Pages (https://industrialcyberschool.com/notes/): copies `pages/` to the site root and generates `index.html` with `scripts/generate-index.sh`. The site follows the main site's brand, header and footer (legal notice and privacy links) and makes **no third-party requests** (no CDNs, no external fonts, no GitHub API calls), as the main site's privacy statement promises
 - Enable Pages in repo Settings → Source: "GitHub Actions"
 
 ## Updating This File

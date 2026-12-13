@@ -24,7 +24,7 @@ jobs:
             texlive-fonts-recommended \
             texlive-pictures \
             texlive-latex-recommended \
-            texlive-lang-greek \
+            texlive-luatex \
             latexmk \
             poppler-utils
 
@@ -55,7 +55,7 @@ jobs:
 
           # Create ZIP of all PDFs for "Download All" button
           cd pdf-output
-          zip -r OTsecNotes-all-documents.zip *.pdf
+          zip -r ot-security-notes-all.zip *.pdf
           cd ..
 
           echo "PDFs:"
@@ -168,9 +168,9 @@ jobs:
           name: pdf-documents
           path: public/
 
-      - name: Copy viewer page
+      - name: Copy site files (viewer, brand assets, vendored fonts and scripts)
         run: |
-          cp pages/viewer.html public/viewer.html
+          cp -r pages/. public/
 
       - name: Generate index page
         run: |

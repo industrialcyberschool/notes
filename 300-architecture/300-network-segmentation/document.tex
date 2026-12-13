@@ -1,5 +1,5 @@
 % ============================================================================
-%  OT Network Segmentation - OT Security Learning Resource
+%  OT Network Segmentation - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -28,7 +28,7 @@
 \maketitlepage
     {OT Network Segmentation}
     {Implementing Defense in Depth for Industrial Networks}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 300 \quad|\quad December 2026}
     {Matthias Niedermaier}
 
@@ -85,8 +85,8 @@ The Purdue Model provides the conceptual framework; segmentation is the implemen
     % Firewalls
     \draw[red, line width=1pt, dashed] (-4.5,2.4) -- (4.5,2.4);
     \draw[red, line width=1pt, dashed] (-4.5,1.2) -- (4.5,1.2);
-    \node[font=\tiny, text=red] at (5,2.4) {FW};
-    \node[font=\tiny, text=red] at (5,1.2) {FW};
+    \node[font=\tiny, text=danger] at (5,2.4) {FW};
+    \node[font=\tiny, text=danger] at (5,1.2) {FW};
 \end{tikzpicture}
 \caption{Purdue-based segmentation with firewalls around the industrial DMZ}
 \end{figure}
@@ -369,7 +369,7 @@ Deny & Any & Any & Any & Any & Default deny \\
 \vfill
 \begin{center}
 \textcolor{mediumgray}{\rule{0.5\textwidth}{0.5pt}}\\[1em]
-\textcolor{mediumgray}{\small Part of the OT Security Learning Series}
+\textcolor{mediumgray}{\small \otsecpartof}
 \end{center}
 
 \end{document}

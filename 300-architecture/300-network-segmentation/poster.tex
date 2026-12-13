@@ -47,7 +47,7 @@ Network segmentation divides a network into smaller, isolated segments to limit 
 \node[layer=info] (l12) at (0,-3.0) {\textcolor{info!80!black}{\faIcon{microchip}\hspace{0.2em}Control Zone (L1-2)} \scriptsize -- PLCs, HMIs};
 \draw[fwline] (-3.1,-3.5) -- (3.1,-3.5);
 \node[fwlabel] at (2.2,-3.5) {\faIcon{shield-alt}~FW};
-\node[layer=violet] (l0) at (0,-4.0) {\textcolor{violet!80!black}{\faIcon{cog}\hspace{0.2em}Field Zone (L0)} \scriptsize -- Sensors, Actuators};
+\node[layer=zone0] (l0) at (0,-4.0) {\textcolor{zone0}{\faIcon{cog}\hspace{0.2em}Field Zone (L0)} \scriptsize -- Sensors, Actuators};
 \draw[decorate, decoration={brace, amplitude=4pt}, thick, accent]
     (3.2,0.35) -- (3.2,-4.35) node[midway, right=5pt, font=\scriptsize, text=accent, align=left] {Defense\\in Depth};
 \end{tikzpicture}

@@ -37,5 +37,16 @@ Notices:
   necessary for your intended use. For example, other rights such as publicity,
   privacy, or moral rights may limit how you use the material.
 
+Exclusions:
+
+  The Industrial Cyber School name, logo and mark (templates/brand/,
+  pages/assets/logo-horizontal-dark.svg, the favicons and the README header
+  images) are not licensed under CC BY-SA 4.0. Re-users credit "Industrial
+  Cyber School" but may not use the logo or imply endorsement.
+
+  Third-party files keep their own licenses: the Barlow and IBM Plex Mono
+  fonts (SIL Open Font License 1.1, see templates/fonts/OFL-*.txt), Fuse.js
+  and PDF.js (Apache License 2.0, see pages/assets/vendor/*/LICENSE).
+
 For the full license text, see:
 https://creativecommons.org/licenses/by-sa/4.0/legalcode

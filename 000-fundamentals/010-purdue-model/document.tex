@@ -1,5 +1,5 @@
 % ============================================================================
-%  The Purdue Model - OT Security Learning Resource
+%  The Purdue Model - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -19,7 +19,7 @@
 \maketitlepage
     {The Purdue Model}
     {Understanding Industrial Network Architecture and Segmentation}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 010 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -251,8 +251,8 @@ The DMZ is \textbf{critical} for protecting OT networks. Never allow direct conn
 % Firewall indicators
 \draw[red, line width=1.5pt, dashed] (-4.5,-1.75) -- (4.5,-1.75);
 \draw[red, line width=1.5pt, dashed] (-4.5,-3.05) -- (4.5,-3.05);
-\node[font=\tiny, text=red] at (4,-1.75) {Firewall};
-\node[font=\tiny, text=red] at (4,-3.05) {Firewall};
+\node[font=\tiny, text=danger] at (4,-1.75) {Firewall};
+\node[font=\tiny, text=danger] at (4,-3.05) {Firewall};
 
 \end{tikzpicture}
 \end{center}
@@ -350,7 +350,7 @@ When assessing an OT environment, start by mapping the existing network to the P
 \vfill
 \begin{center}
 \textcolor{mediumgray}{\rule{0.5\textwidth}{0.5pt}}\\[1em]
-\textcolor{mediumgray}{\small Part of the OT Security Learning Series}
+\textcolor{mediumgray}{\small \otsecpartof}
 \end{center}
 
 \end{document}

@@ -1,5 +1,5 @@
 % ============================================================================
-%  NIST SP 800-82 - OT Security Learning Resource
+%  NIST SP 800-82 - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -28,7 +28,7 @@
 \maketitlepage
     {NIST SP 800-82}
     {Guide to Operational Technology Security}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 111 \quad|\quad December 2026}
     {Matthias Niedermaier}
 
@@ -242,12 +242,12 @@ The document recommends network architecture based on zones, with all traffic be
                minimum width=1.6cm, minimum height=0.45cm, font=\small\bfseries},
     arrow/.style={<->, thick, >=stealth}
 ]
-    \node[zone=red] (ent) at (0,0) {\textbf{Enterprise Zone} -- business IT, email, ERP};
+    \node[zone=zone4] (ent) at (0,0) {\textbf{Enterprise Zone} -- business IT, email, ERP};
     \node[fw] (fw1) at (0,-1.0) {Firewall};
-    \node[zone=orange] (dmz) at (0,-2.0) {\textbf{DMZ} -- historian replica, patch server, jump host};
+    \node[zone=zone35] (dmz) at (0,-2.0) {\textbf{DMZ} -- historian replica, patch server, jump host};
     \node[fw] (fw2) at (0,-3.0) {Firewall};
-    \node[zone=teal] (ctl) at (0,-4.0) {\textbf{Control Zone} -- HMI, SCADA servers, PLCs};
-    \node[zone=violet] (sis) at (0,-5.3) {\textbf{Safety Zone} -- SIS, isolated or tightly restricted};
+    \node[zone=zone2] (ctl) at (0,-4.0) {\textbf{Control Zone} -- HMI, SCADA servers, PLCs};
+    \node[zone=zone0] (sis) at (0,-5.3) {\textbf{Safety Zone} -- SIS, isolated or tightly restricted};
     \draw[arrow] (ent) -- (fw1);
     \draw[arrow] (fw1) -- (dmz);
     \draw[arrow] (dmz) -- (fw2);
@@ -427,7 +427,7 @@ NIST 800-82 aligns with and references:
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

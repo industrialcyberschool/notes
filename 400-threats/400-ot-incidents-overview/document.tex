@@ -1,5 +1,5 @@
 % ============================================================================
-%  OT Security Incidents Overview - OT Security Learning Resource
+%  OT Security Incidents Overview - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -28,7 +28,7 @@
 \maketitlepage
     {OT Security Incidents}
     {Overview of Notable Attacks on Industrial Control Systems}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 400 \quad|\quad December 2026}
     {Matthias Niedermaier}
 
@@ -113,7 +113,7 @@ Figure~\ref{fig:timeline} shows the most significant publicly known OT/ICS incid
     \node[evt=otdanger] at (1.0,-3.1) {}; \node[font=\scriptsize, anchor=west] at (1.2,-3.1) {Nation-state};
     \node[evt=otwarning] at (4.0,-3.1) {}; \node[font=\scriptsize, anchor=west] at (4.2,-3.1) {Criminal / ransomware};
     \node[evt=otinfo] at (7.8,-3.1) {}; \node[font=\scriptsize, anchor=west] at (8.0,-3.1) {Hacktivist persona};
-    \node[evt=gray] at (11.0,-3.1) {}; \node[font=\scriptsize, anchor=west] at (11.2,-3.1) {Unattributed};
+    \node[evt=mediumgray] at (11.0,-3.1) {}; \node[font=\scriptsize, anchor=west] at (11.2,-3.1) {Unattributed};
 \end{tikzpicture}
 \caption{Timeline of major OT/ICS security incidents (2010--2024)}
 \label{fig:timeline}
@@ -226,7 +226,7 @@ Not every ``OT incident'' involves manipulation of control systems. Figure~\ref{
 \begin{tikzpicture}[
     lvl/.style={rectangle, draw=#1, thick, fill=#1!15, rounded corners=3pt,
                 minimum height=1.25cm, align=flush left, font=\small, text width=5.6cm, inner sep=4pt},
-    exbox/.style={rectangle, draw=gray!50, fill=lightgray, rounded corners=3pt,
+    exbox/.style={rectangle, draw=mediumgray!50, fill=lightgray, rounded corners=3pt,
                 minimum height=1.25cm, align=flush left, font=\small, text width=6.6cm, inner sep=4pt},
     tag/.style={circle, fill=#1, text=white, font=\small\bfseries, minimum size=0.6cm, inner sep=0pt}
 ]
@@ -377,7 +377,7 @@ Most incidents exploited \textbf{basic security gaps} -- missing MFA, default pa
 \vfill
 \begin{center}
 \textcolor{mediumgray}{\rule{0.5\textwidth}{0.5pt}}\\[1em]
-\textcolor{mediumgray}{\small Part of the OT Security Learning Series}
+\textcolor{mediumgray}{\small \otsecpartof}
 \end{center}
 
 \end{document}
