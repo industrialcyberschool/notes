@@ -1,5 +1,5 @@
 % ============================================================================
-%  070-industrial-networks - OT Security Learning Resource
+%  070-industrial-networks - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -18,7 +18,7 @@
 \maketitlepage
     {Industrial Network Fundamentals}
     {Understanding OT network technologies, topologies, and fieldbus systems}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 070 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -166,7 +166,7 @@ Fieldbus networks connect sensors, actuators, and controllers at the field level
 \node[block, fill=otwarning!20] at (1.5,1.2) {Modbus RTU};
 \node[block, fill=otwarning!20] at (1.5,2.2) {PROFIBUS};
 \node[block, fill=otwarning!20] at (4,1.7) {DeviceNet};
-\node[font=\scriptsize\bfseries, otwarning] at (2.5,3) {Serial Fieldbus};
+\node[font=\scriptsize\bfseries, text=warningtext] at (2.5,3) {Serial Fieldbus};
 
 % Industrial Ethernet
 \node[block, fill=otsuccess!20] at (6.5,1.2) {Modbus TCP};
@@ -354,7 +354,7 @@ Industrial networks often lack basic security controls. Many protocols were desi
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

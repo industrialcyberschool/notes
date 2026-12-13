@@ -28,13 +28,13 @@ Violations can result in penalties of \textbf{over \$1 million per violation per
 
 \begin{center}
 \rowcolors{2}{lightgray}{white}
-\begin{tabular}{p{2.2cm}p{2.2cm}p{2.2cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2cm}}
 \rowcolor{primary}
 \textcolor{white}{\bfseries Impact} & \textcolor{white}{\bfseries Criteria} & \textcolor{white}{\bfseries Requirements} \\
 \midrule
-\riskhigh High & Control centers $\geq$3000 MW & Most stringent \\
-\riskmedium Med & Generation 1500+ MW & Substantial \\
-\risklow Low & Remaining BES assets & Baseline \\
+\riskhigh\unskip & Control centers $\geq$3000 MW & Most stringent \\
+\riskmedium\unskip & Generation 1500+ MW & Substantial \\
+\risklow\unskip & Remaining BES assets & Baseline \\
 \end{tabular}
 \end{center}
 
@@ -46,12 +46,12 @@ Violations can result in penalties of \textbf{over \$1 million per violation per
     dev/.style={rectangle, draw=#1!60, thick, fill=#1!12, rounded corners=2pt,
         minimum height=0.35cm, align=center, font=\scriptsize},
     dev/.default={otaccent},
-    lbl/.style={font=\scriptsize\bfseries, text=#1},
+    lbl/.style={font=\scriptsize\bfseries, text=#1, fill=white, inner sep=1.5pt},
 ]
     % PSP (outer)
     \node[peri=otwarning, minimum width=5.8cm, minimum height=2.5cm] (psp) at (0,0) {};
-    \node[lbl=otwarning, above] at (psp.south) {};
-    \node[lbl=otwarning] at ([yshift=-3pt]psp.north) {\faIcon{lock}\hspace{0.1em}Physical Security Perimeter (PSP)};
+    \node[lbl=warningtext, above] at (psp.south) {};
+    \node[lbl=warningtext] at ([yshift=-3pt]psp.north) {\faIcon{lock}\hspace{0.1em}Physical Security Perimeter (PSP)};
 
     % ESP (inner)
     \node[peri=otinfo, minimum width=4.6cm, minimum height=1.2cm] (esp) at (0,-0.2) {};

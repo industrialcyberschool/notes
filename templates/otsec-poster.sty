@@ -1,11 +1,12 @@
 % ============================================================================
-%  OT Security Poster Template - A4 Portrait Cheat Sheet Style
+%  Industrial Cyber School - OT Security Notes - Poster Template
+%  A4 portrait cheat sheet style (compile with LuaLaTeX, like the documents)
 %  Include this in poster documents with: \usepackage{otsec-poster}
 %  Requires: \documentclass[9pt,a4paper]{extarticle}
 % ============================================================================
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{otsec-poster}[2026/02/03 OT Security Poster Template]
+\ProvidesPackage{otsec-poster}[2026/12/13 Industrial Cyber School OT Security Notes Poster Template]
 
 % Load the base template (inherits all colors, icons, badges)
 \RequirePackage{otsec-template}
@@ -58,51 +59,41 @@
 \setlength{\headheight}{1.8cm}
 \setlength{\footskip}{1.2cm}
 
-% Poster header - dark navy bar with branding
+% Poster header: graphite bar, small mark + series label left, title centre, number right
 \fancyhead[L]{%
     \begin{tikzpicture}[remember picture, overlay]
-        % Dark navy header bar
         \fill[primary] (current page.north west) rectangle ([yshift=-1.8cm]current page.north east);
-        % Accent line below header
-        \fill[accent] ([yshift=-1.8cm]current page.north west) rectangle ([yshift=-1.9cm]current page.north east);
-        % Shield icon + "OT SECURITY NOTES" on left
-        \node[anchor=west, text=accentlight, font=\small\bfseries] at ([xshift=1.2cm, yshift=-0.9cm]current page.north west) {%
-            \faIcon{shield-alt}\hspace{0.3em}OT SECURITY NOTES%
-        };
-        % Title in center
-        \node[anchor=center, text=white, font=\large\bfseries] at ([yshift=-0.9cm]current page.north) {%
+        \node[anchor=west, inner sep=0pt] (otsecmark) at ([xshift=1.2cm, yshift=-0.9cm]current page.north west) {\includegraphics[height=0.75cm]{mark-small-dark.pdf}};
+        \node[anchor=west, text=icssteel, font=\scriptsize, align=left] at ([xshift=0.25cm]otsecmark.east) {\otseclabel{\otsecschool}\\\otseclabel{\otsecproduct}};
+        \node[anchor=center, text=icspaper, font=\large\bfseries] at ([yshift=-0.9cm]current page.north) {%
             \@postertitle%
         };
-        % Document number badge on right
-        \node[fill=accent, text=white, font=\small\bfseries, inner sep=5pt, rounded corners=3pt,
+        \node[draw=icssteel, text=icspaper, font=\small\ttfamily, inner sep=4pt, rounded corners=3pt,
               anchor=east] at ([xshift=-1.2cm, yshift=-0.9cm]current page.north east) {%
             \@posterdocnum%
         };
     \end{tikzpicture}
 }
 
-% Poster footer - light gray bar with license and date
+% Poster footer: licence + AI disclosure left, contributor centre, address + date right
 \fancyfoot[C]{%
     \begin{tikzpicture}[remember picture, overlay]
-        % Light gray footer bar
         \fill[lightgray] (current page.south west) rectangle ([yshift=0.9cm]current page.south east);
-        % Accent line above footer
-        \draw[accent, line width=1.5pt] ([yshift=0.9cm]current page.south west) -- ([yshift=0.9cm]current page.south east);
-        % CC license on left (upper row)
+        \draw[bordergray, line width=0.6pt] ([yshift=0.9cm]current page.south west) -- ([yshift=0.9cm]current page.south east);
         \node[anchor=south west, text=mediumgray, font=\scriptsize] at ([xshift=1.2cm, yshift=0.38cm]current page.south west) {%
-            \faIcon{creative-commons}\hspace{0.2em}\faIcon{creative-commons-by}\hspace{0.2em}\faIcon{creative-commons-sa}\hspace{0.3em}CC BY-SA 4.0%
+            \faIcon{creative-commons}\hspace{0.2em}\faIcon{creative-commons-by}\hspace{0.2em}\faIcon{creative-commons-sa}\hspace{0.3em}CC BY-SA 4.0 \textperiodcentered\ name and logo excluded%
         };
-        % AI assistance note on left (lower row)
         \node[anchor=north west, text=mediumgray, font=\scriptsize] at ([xshift=1.2cm, yshift=0.38cm]current page.south west) {%
-            \faIcon{robot}\hspace{0.3em}Created with AI assistance%
+            \otsecaishort%
         };
-        % Contributor in center
         \node[anchor=center, text=darkgray, font=\scriptsize] at ([yshift=0.45cm]current page.south) {%
             \faIcon{user}\hspace{0.2em}\@postercontributor%
         };
-        % Date on right
-        \node[anchor=east, text=mediumgray, font=\scriptsize] at ([xshift=-1.2cm, yshift=0.45cm]current page.south east) {%
-            \today%
+        \node[anchor=south east, text=darkgray, font=\scriptsize\ttfamily] at ([xshift=-1.2cm, yshift=0.38cm]current page.south east) {%
+            \href{https://\otsecurl/}{\textcolor{darkgray}{\otsecurl}}%
+        };
+        \node[anchor=north east, text=mediumgray, font=\scriptsize] at ([xshift=-1.2cm, yshift=0.38cm]current page.south east) {%
+            \otsecdate%
         };
     \end{tikzpicture}
 }
@@ -113,6 +104,7 @@
 
 % \makepostertitle{Title}{Subtitle}{Document Number}{Contributor}
 \newcommand{\makepostertitle}[4]{%
+    \otsec@settitle{#1 (poster)}%
     \renewcommand{\@postertitle}{#1}%
     \renewcommand{\@postersubtitle}{#2}%
     \renewcommand{\@posterdocnum}{#3}%
@@ -125,16 +117,16 @@
 
 \titleformat{\section}
     {\normalfont\normalsize\bfseries\color{primary}}
-    {\colorbox{accent}{\parbox{0.8cm}{\centering\textcolor{white}{\small\thesection}}}}
+    {\colorbox{primary}{\parbox{0.8cm}{\centering\textcolor{icspaper}{\small\ttfamily\thesection}}}}
     {0.5em}
     {}
-    [\vspace{-0.5em}\textcolor{accent}{\rule{\linewidth}{0.8pt}}]
+    [\vspace{-0.5em}\textcolor{bordergray}{\rule{\linewidth}{0.8pt}}]
 
 \titlespacing*{\section}{0pt}{1.8em}{0.3em}
 
 \titleformat{\subsection}
     {\normalfont\small\bfseries\color{secondary}}
-    {\textcolor{accent}{\thesubsection}}
+    {\textcolor{accent}{\ttfamily\thesubsection}}
     {0.4em}
     {}
 
@@ -142,7 +134,7 @@
 
 \titleformat{\subsubsection}
     {\normalfont\footnotesize\bfseries\color{darkgray}}
-    {\textcolor{mediumgray}{\thesubsubsection}}
+    {\textcolor{mediumgray}{\ttfamily\thesubsubsection}}
     {0.3em}
     {}
 
@@ -222,7 +214,7 @@
 
 \setlist[itemize]{
     leftmargin=1.2em,
-    label=\textcolor{accent}{\faIcon{angle-right}},
+    label=\textcolor{accent}{\textendash},
     itemsep=1pt,
     parsep=0pt,
     topsep=2pt,
@@ -264,7 +256,11 @@
 %  Only TikZ annotations and footer chrome use \scriptsize.
 % ============================================================================
 
-\AtBeginDocument{\small}
+% Posters that fall short of the 85 % fill check can enlarge their body text a
+% little, e.g. \posterbodysize{8.5pt}{10.3pt} in the preamble (\small is 8pt/9.5pt).
+\newcommand{\otsec@posterbody}{\small}
+\newcommand{\posterbodysize}[2]{\renewcommand{\otsec@posterbody}{\fontsize{#1}{#2}\selectfont}}
+\AtBeginDocument{\otsec@posterbody}
 
 % ============================================================================
 %  TIKZ COLOR ALIASES FOR POSTER DIAGRAMS

@@ -1,5 +1,5 @@
 % ============================================================================
-%  060-ot-lifecycle - OT Security Learning Resource
+%  060-ot-lifecycle - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -19,7 +19,7 @@
 \maketitlepage
     {OT System Lifecycle}
     {Security considerations across the industrial asset lifecycle}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 060 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -74,7 +74,7 @@ Key challenges in OT lifecycle management:
 \node[font=\tiny, otinfo] at (0,2.3) {Weeks};
 \node[font=\tiny, otaccent] at (4,2.3) {Months};
 \node[font=\tiny, otsuccess] at (7,0.7) {Years};
-\node[font=\tiny, otwarning] at (4,-0.7) {Ongoing};
+\node[font=\tiny, text=warningtext] at (4,-0.7) {Ongoing};
 \node[font=\tiny, otdanger] at (0,-0.7) {End of Life};
 
 \end{tikzpicture}
@@ -386,7 +386,7 @@ Firmware & Consider reinstalling clean firmware \\
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

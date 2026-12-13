@@ -1,5 +1,5 @@
 % ============================================================================
-%  840-secure-media-handling - OT Security Learning Resource
+%  840-secure-media-handling - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -18,7 +18,7 @@
 \maketitlepage
     {Secure Removable Media Handling}
     {Controlling USB drives, optical media, and portable storage in OT environments}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 840 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -93,7 +93,7 @@ Memory Cards (CF, etc.) & PLCs, industrial cameras & \riskmedium \\
 \node[font=\tiny, text width=2.5cm, align=center] at (-4,0) {Vendor USB\\Personal drives\\Unknown media};
 
 \node[zone, fill=otwarning!10] (dmz) at (0,0) {};
-\node[font=\scriptsize\bfseries, otwarning] at (0,1.6) {Scanning Station};
+\node[font=\scriptsize\bfseries, text=warningtext] at (0,1.6) {Scanning Station};
 
 \node[zone, fill=otsuccess!10] (ot) at (4,0) {};
 \node[font=\scriptsize\bfseries, otsuccess] at (4,1.6) {OT Environment};
@@ -107,8 +107,8 @@ Memory Cards (CF, etc.) & PLCs, industrial cameras & \riskmedium \\
 \draw[arrow, otsuccess] (1.5,0) -- (2.3,0);
 
 % Labels
-\node[font=\tiny, otwarning] at (0,-0.6) {\faIcon{shield-alt} Multi-AV};
-\node[font=\tiny, otwarning] at (0,-0.95) {\faIcon{file-alt} File Check};
+\node[font=\tiny, text=warningtext] at (0,-0.6) {\faIcon{shield-alt} Multi-AV};
+\node[font=\tiny, text=warningtext] at (0,-0.95) {\faIcon{file-alt} File Check};
 
 \end{tikzpicture}
 \caption{Media Scanning Kiosk Architecture}
@@ -364,7 +364,7 @@ All media handling activities should be logged:
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

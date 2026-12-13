@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a mistake in a note
+    url: https://github.com/industrialcyberschool/errata/issues/new?template=error-report.yml
+    about: Corrections to all Industrial Cyber School material (episodes and notes) go to one errata form. Give the note number and page.

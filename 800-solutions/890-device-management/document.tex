@@ -1,5 +1,5 @@
 % ============================================================================
-%  890-device-management - OT Security Learning Resource
+%  890-device-management - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -19,7 +19,7 @@
 \maketitlepage
     {Device Management in OT}
     {Centralized Management, Directory Services, and Software Deployment}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 890 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -111,7 +111,7 @@ Directory services provide centralized authentication and authorization. In OT e
 \node[box, fill=otsuccess!20] (scada) at (2,-1) {SCADA\\Servers};
 
 % Arrows
-\draw[arrow, otwarning] (entdc) -- (rodc) node[midway, left, font=\scriptsize] {Replication};
+\draw[arrow, otwarning] (entdc) -- (rodc) node[midway, left, text=warningtext, font=\scriptsize] {Replication};
 \draw[arrow, otsuccess] (rodc) -- (hmi) node[midway, left, font=\scriptsize] {Auth};
 \draw[arrow, otsuccess] (rodc) -- (scada);
 \end{tikzpicture}
@@ -425,7 +425,7 @@ Integrate device management status into OT security monitoring. Alert on unautho
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

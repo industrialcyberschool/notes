@@ -101,10 +101,10 @@ Collect evidence in order of how quickly it may be lost:
 ]
     \node[stepbox=otdanger] (s1) at (0,0) {\textcolor{otdanger!80!black}{Network Traffic}};
     \node[num=otdanger, left=2pt of s1] {1};
-    \node[stepbox=otwarning, below=3pt of s1] (s2) {\textcolor{otwarning!80!black}{Controller Memory}};
-    \node[num=otwarning, left=2pt of s2] {2};
-    \node[stepbox=otwarning, below=3pt of s2] (s3) {\textcolor{otwarning!80!black}{System RAM}};
-    \node[num=otwarning, left=2pt of s3] {3};
+    \node[stepbox=otwarning, below=3pt of s1] (s2) {\textcolor{warningtext}{Controller Memory}};
+    \node[num=highlight, text=darkgray, left=2pt of s2] {2};
+    \node[stepbox=otwarning, below=3pt of s2] (s3) {\textcolor{warningtext}{System RAM}};
+    \node[num=highlight, text=darkgray, left=2pt of s3] {3};
     \node[stepbox=otinfo, below=3pt of s3] (s4) {\textcolor{otinfo!80!black}{Running Processes}};
     \node[num=otinfo, left=2pt of s4] {4};
     \node[stepbox=otsuccess, below=3pt of s4] (s5) {\textcolor{otsuccess!80!black}{Historian Data}};

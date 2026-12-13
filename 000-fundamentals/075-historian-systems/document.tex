@@ -1,5 +1,5 @@
 % ============================================================================
-%  075-historian-systems - OT Security Learning Resource
+%  075-historian-systems - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -19,7 +19,7 @@
 \maketitlepage
     {Historian Systems}
     {Industrial Data Collection and Time-Series Storage}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 075 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -91,9 +91,9 @@ Retention & Years to decades & Varies by application \\
     arrow/.style={->, thick, >=stealth}
 ]
 % Level labels on left
-\node[font=\scriptsize, text=gray] at (-5.5,3) {Level 4};
-\node[font=\scriptsize, text=gray] at (-5.5,1) {Level 3};
-\node[font=\scriptsize, text=gray] at (-5.5,-1.5) {Level 2};
+\node[font=\scriptsize, text=mediumgray] at (-5.5,3) {Level 4};
+\node[font=\scriptsize, text=mediumgray] at (-5.5,1) {Level 3};
+\node[font=\scriptsize, text=mediumgray] at (-5.5,-1.5) {Level 2};
 
 % Enterprise level
 \node[box, fill=otdanger!15] (bi) at (0,3) {BI/Analytics};
@@ -117,8 +117,8 @@ Retention & Years to decades & Varies by application \\
 \draw[arrow] (plc1.north) -- (histsrv.south east);
 
 % Dashed zone line
-\draw[dashed, gray] (-4.5,2) -- (5.5,2);
-\draw[dashed, gray] (-4.5,-0.5) -- (5.5,-0.5);
+\draw[dashed, mediumgray] (-4.5,2) -- (5.5,2);
+\draw[dashed, mediumgray] (-4.5,-0.5) -- (5.5,-0.5);
 \end{tikzpicture}
 \caption{Typical Historian deployment in Purdue Model}
 \end{figure}
@@ -382,7 +382,7 @@ Cloud sync & Exposure of process data & Encryption, data classification \\
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

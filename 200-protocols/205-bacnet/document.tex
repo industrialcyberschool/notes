@@ -1,5 +1,5 @@
 % ============================================================================
-%  205-bacnet - OT Security Learning Resource
+%  205-bacnet - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -18,7 +18,7 @@
 \maketitlepage
     {BACnet Protocol}
     {Building Automation and Control Networks protocol}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 205 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -69,8 +69,8 @@ Key characteristics:
 % MS/TP network
 \draw[thick, otwarning] (-3.5,-0.5) -- (-0.5,-0.5);
 \draw[thick, otwarning] (0.5,-0.5) -- (3.5,-0.5);
-\node[font=\tiny, otwarning] at (-4.2,-0.5) {MS/TP};
-\node[font=\tiny, otwarning] at (4.2,-0.5) {MS/TP};
+\node[font=\tiny, text=warningtext] at (-4.2,-0.5) {MS/TP};
+\node[font=\tiny, text=warningtext] at (4.2,-0.5) {MS/TP};
 
 % Field devices
 \node[level, fill=otsuccess!20, minimum width=1.5cm] (vav1) at (-3,-1.5) {VAV};
@@ -325,7 +325,7 @@ Building automation increasingly connects to:
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

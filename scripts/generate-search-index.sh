@@ -90,6 +90,8 @@ JSONEOF
             tr -d '\000-\010\013\014\016-\037' | \
             tr '\n\r\t' '   ' | \
             sed 's/  */ /g' | \
+            # Drop page chrome (header label, licence footer, site address)
+            sed -E 's/(INDUSTRIAL CYBER SCHOOL|OT SECURIT ?Y NOTES)//g; s/Creative-Commons(-By|-Sa)? //g; s/CC BY-SA 4\.0//g; s#industrialcyberschool\.com/notes( · [0-9]{1,2} [A-Z][a-z]+ [0-9]{4})?##g; s/  */ /g' | \
             # Escape special JSON characters (backslash first, then quotes)
             sed 's/\\/\\\\/g' | \
             sed 's/"/\\"/g' | \

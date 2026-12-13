@@ -1,5 +1,5 @@
 % ============================================================================
-%  OT Asset Discovery - OT Security Learning Resource
+%  OT Asset Discovery - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -28,7 +28,7 @@
 \maketitlepage
     {OT Asset Discovery}
     {Building and Maintaining an Industrial Asset Inventory}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 510 \quad|\quad December 2026}
     {Matthias Niedermaier}
 
@@ -133,7 +133,7 @@ Figure~\ref{fig:passive-active} contrasts the two technical approaches. Passive 
 
     % Active panel
     \node[panel=otwarning] at (7.2,0) {};
-    \node[font=\small\bfseries, text=otwarning] at (7.2,1.95) {Active Discovery};
+    \node[font=\small\bfseries, text=warningtext] at (7.2,1.95) {Active Discovery};
     \node[scanner] (scan) at (5.2,1.0) {Scanner};
     \node[dev] (plc2) at (9.2,1.0) {PLC};
     \draw[query] ([yshift=3pt]scan.east) -- node[above, font=\scriptsize] {query} ([yshift=3pt]plc2.west);
@@ -361,7 +361,7 @@ Asset inventory should integrate with:
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

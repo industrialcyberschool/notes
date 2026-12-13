@@ -1,5 +1,5 @@
 % ============================================================================
-%  305-wireless-in-ot - OT Security Learning Resource
+%  305-wireless-in-ot - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -11,7 +11,7 @@
 \maketitlepage
     {Wireless in OT Environments}
     {WiFi, 5G, LoRaWAN, and industrial wireless security}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 305 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -126,8 +126,8 @@ Credential Theft & Capturing authentication handshakes \\
 \hline
 \textbf{Standard} & \textbf{Encryption} & \textbf{Recommendation} \\
 \hline
-WEP & RC4 (broken) & \textcolor{red}{Never use} \\
-WPA & TKIP & \textcolor{red}{Avoid} \\
+WEP & RC4 (broken) & \textcolor{danger}{Never use} \\
+WPA & TKIP & \textcolor{danger}{Avoid} \\
 WPA2-Personal & AES-CCMP & Acceptable for low-risk \\
 WPA2-Enterprise & AES + 802.1X & Recommended \\
 WPA3 & SAE + AES-GCM & Best available \\
@@ -294,7 +294,7 @@ Many LPWAN deployments use default keys or weak security. Always:
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

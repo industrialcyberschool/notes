@@ -1,5 +1,5 @@
 % ============================================================================
-%  040-safety-systems - OT Security Learning Resource
+%  040-safety-systems - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -19,7 +19,7 @@
 \maketitlepage
     {Safety Instrumented Systems}
     {Understanding SIS, SIL levels, and safety system security}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 040 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -76,7 +76,7 @@ Safety systems operate independently from basic process control systems (BPCS) a
 
 % Center - Separation line
 \draw[very thick, dashed, otwarning] (0,4.8) -- (0,0.2);
-\node[font=\scriptsize\bfseries, otwarning, fill=white, inner sep=2pt] at (0,2.5) {SEPARATION};
+\node[font=\scriptsize\bfseries, text=warningtext, fill=white, inner sep=2pt] at (0,2.5) {SEPARATION};
 
 % Bottom - Process
 \node[box, fill=otsuccess!20, minimum width=5cm, minimum height=1.2cm] (process) at (0,-0.8) {Industrial Process};
@@ -340,7 +340,7 @@ API 556 & Fired heaters in refineries \\
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

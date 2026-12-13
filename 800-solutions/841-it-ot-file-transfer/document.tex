@@ -1,5 +1,5 @@
 % ============================================================================
-%  841-it-ot-file-transfer - OT Security Learning Resource
+%  841-it-ot-file-transfer - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -18,7 +18,7 @@
 \maketitlepage
     {Secure IT/OT File Transfer}
     {DMZ-based architectures for network file exchange between IT and OT}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 841 \quad|\quad January 2026}
     {Matthias Niedermaier}
 
@@ -64,7 +64,7 @@ This document covers secure network-based file transfer architectures and proced
 \node[font=\tiny, text width=2cm, align=center] at (0,-0.5) {User\\workstations};
 
 \node[zone, fill=otwarning!10, minimum width=4.5cm] (dmz) at (5,0) {};
-\node[font=\scriptsize\bfseries, otwarning] at (5,1.8) {File Transfer DMZ};
+\node[font=\scriptsize\bfseries, text=warningtext] at (5,1.8) {File Transfer DMZ};
 
 \node[zone, fill=otsuccess!10] (ot) at (10,0) {};
 \node[font=\scriptsize\bfseries, otsuccess] at (10,1.8) {OT Network};
@@ -412,7 +412,7 @@ All file transfers must be logged with:
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}

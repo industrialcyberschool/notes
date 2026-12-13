@@ -50,11 +50,11 @@ An Industrial DMZ (IDMZ) is a network segment acting as a \textbf{secure buffer 
     zone/.default={otaccent},
     fw/.style={rectangle, draw=otdanger!80, thick, fill=otdanger!20, minimum width=5.5cm, minimum height=0.35cm, align=center, font=\scriptsize\bfseries, text=otdanger},
 ]
-    \node[zone=red] (ent) at (0,0) {\faIcon{building}\hspace{0.2em}Enterprise Network (L4--5)};
+    \node[zone=zone4] (ent) at (0,0) {\faIcon{building}\hspace{0.2em}Enterprise Network (L4--5)};
     \node[fw, below=3pt of ent] (ofw) {\faIcon{shield-alt}\hspace{0.2em}Outer Firewall (Vendor A)};
-    \node[zone=orange, below=3pt of ofw] (dmz) {\faIcon{server}\hspace{0.2em}Industrial DMZ (L3.5)};
+    \node[zone=zone35, below=3pt of ofw] (dmz) {\faIcon{server}\hspace{0.2em}Industrial DMZ (L3.5)};
     \node[fw, below=3pt of dmz] (ifw) {\faIcon{shield-alt}\hspace{0.2em}Inner Firewall (Vendor B)};
-    \node[zone=green!60!black, below=3pt of ifw] (ot) {\faIcon{industry}\hspace{0.2em}OT Network (L0--3)};
+    \node[zone=zone3, below=3pt of ifw] (ot) {\faIcon{industry}\hspace{0.2em}OT Network (L0--3)};
 
     \draw[->, thick, otaccent] (ent) -- (ofw);
     \draw[->, thick, otaccent] (ofw) -- (dmz);

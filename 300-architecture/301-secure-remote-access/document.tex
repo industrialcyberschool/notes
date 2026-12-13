@@ -1,5 +1,5 @@
 % ============================================================================
-%  Secure Remote Access - OT Security Learning Resource
+%  Secure Remote Access - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -28,7 +28,7 @@
 \maketitlepage
     {Secure Remote Access}
     {Implementing Safe Remote Connectivity to Industrial Systems}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 301 \quad|\quad December 2026}
     {Matthias Niedermaier}
 
@@ -95,7 +95,7 @@ Remote access should terminate in the Industrial DMZ, never directly into OT:
 \centering
 \begin{tikzpicture}[scale=1.1, every node/.style={transform shape}]
     % External
-    \node[rectangle, rounded corners, fill=gray!20, draw=gray, minimum width=2.5cm, minimum height=0.8cm] (ext) at (-4,0) {Remote User};
+    \node[rectangle, rounded corners, fill=mediumgray!20, draw=mediumgray, minimum width=2.5cm, minimum height=0.8cm] (ext) at (-4,0) {Remote User};
 
     % DMZ
     \node[rectangle, rounded corners, fill=zone35!30, draw=zone35, minimum width=3cm, minimum height=2cm] (dmz) at (0,0) {};
@@ -112,10 +112,10 @@ Remote access should terminate in the Industrial DMZ, never directly into OT:
     \draw[->, thick] (jump) -- (ot);
 
     % Firewalls
-    \draw[red, line width=1pt] (-1.8,-1.2) -- (-1.8,1.2);
-    \draw[red, line width=1pt] (1.8,-1.2) -- (1.8,1.2);
-    \node[font=\tiny, text=red] at (-1.8,-1.5) {FW};
-    \node[font=\tiny, text=red] at (1.8,-1.5) {FW};
+    \draw[danger, line width=1pt] (-1.8,-1.2) -- (-1.8,1.2);
+    \draw[danger, line width=1pt] (1.8,-1.2) -- (1.8,1.2);
+    \node[font=\tiny, text=danger] at (-1.8,-1.5) {FW};
+    \node[font=\tiny, text=danger] at (1.8,-1.5) {FW};
 \end{tikzpicture}
 \caption{Remote access terminates in the DMZ and reaches OT only through a jump server}
 \end{figure}
@@ -128,7 +128,7 @@ The outer firewall only permits connections to the remote access gateway. The in
 \centering
 \small
 \rowcolors{2}{lightgray}{white}
-\begin{tabular}{p{3.6cm}p{2cm}p{7.4cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{7.4cm}}
 \rowcolor{primary}
 \textcolor{white}{\bfseries Approach} & \textcolor{white}{\bfseries Risk} & \textcolor{white}{\bfseries Notes} \\
 \midrule
@@ -357,7 +357,7 @@ On-site personnel should be informed before a remote session that can change the
 \vfill
 \begin{center}
 \textcolor{mediumgray}{\rule{0.5\textwidth}{0.5pt}}\\[1em]
-\textcolor{mediumgray}{\small Part of the OT Security Learning Series}
+\textcolor{mediumgray}{\small \otsecpartof}
 \end{center}
 
 \end{document}

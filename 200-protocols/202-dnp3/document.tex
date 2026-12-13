@@ -1,5 +1,5 @@
 % ============================================================================
-%  DNP3 Protocol - OT Security Learning Resource
+%  DNP3 Protocol - Industrial Cyber School OT Security Notes
 % ============================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -28,7 +28,7 @@
 \maketitlepage
     {DNP3 Protocol}
     {Distributed Network Protocol for Critical Infrastructure}
-    {OT Security Learning Series}
+    {\otsecseries}
     {Document 202 \quad|\quad December 2026}
     {Matthias Niedermaier}
 
@@ -246,7 +246,7 @@ Secure Authentication protects the \emph{integrity and origin} of critical messa
 \draw[thick, dashed, mediumgray] (m.south) -- (0,-6.0);
 \draw[thick, dashed, mediumgray] (o.south) -- (9,-6.0);
 \draw[msg, otprimary] (0,-1.0) -- node[lbl, above] {1. Critical request (e.g., Direct Operate)} (9,-1.0);
-\draw[msg, otwarning] (9,-2.1) -- node[lbl, above] {2. Challenge (random nonce, sequence number)} (0,-2.1);
+\draw[msg, otwarning] (9,-2.1) -- node[lbl, text=warningtext, above] {2. Challenge (random nonce, sequence number)} (0,-2.1);
 \draw[msg, otprimary] (0,-3.2) -- node[lbl, above] {3. Reply: HMAC(session key, challenge + request)} (9,-3.2);
 \node[font=\small, anchor=west, text=otsuccess!70!black] at (9.15,-3.9) {4. Verify HMAC};
 \draw[msg, otsuccess] (9,-4.9) -- node[lbl, above] {5. Execute and respond -- or reject and log on failure} (0,-4.9);
@@ -355,7 +355,7 @@ Because SA does not encrypt traffic, passive monitoring and DNP3-aware intrusion
 
 \vfill
 \begin{center}
-\textit{Part of the OT Security Learning Series}
+\textit{\otsecpartof}
 \end{center}
 
 \end{document}
