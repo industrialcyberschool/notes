@@ -1,7 +1,7 @@
 name: New Document Request
 description: Request a new document for Industrial Cyber School OT Security Notes
 title: "[Document Request]: "
-labels: ["document-request"]
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
