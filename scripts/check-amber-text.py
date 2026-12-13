@@ -72,7 +72,22 @@ def has_text(content):
     return c != ""
 
 
-def check_file(path):
+def collect_styles(src):
+    """Styles that hand #1 to the text colour, and styles with a fixed amber colour."""
+    text_styles, amber_styles = set(), set()
+    for m in re.finditer(r"([A-Za-z][\w ]*)/\.style\s*=\s*\{", src):
+        body, _ = balanced(src, m.end() - 1, "{", "}")
+        opts = split_top(body)
+        if any(o == "#1" or o.startswith("#1!") or re.match(r"(?:text|color)\s*=\s*#1", o) for o in opts):
+            text_styles.add(m.group(1).strip())
+        # a style with a fixed amber colour (e.g. an arrow style): only a problem
+        # when a node or a node label on the path uses it without text=
+        if any(AMBER_RE.match(o) for o in opts) and not any(o.startswith("text") and "=" in o for o in opts):
+            amber_styles.add(m.group(1).strip())
+    return text_styles, amber_styles
+
+
+def check_file(path, base_styles=(frozenset(), frozenset())):
     src = strip_comments(path.read_text(encoding="utf-8"))
     hits = []
 
@@ -91,17 +106,11 @@ def check_file(path):
     for m in re.finditer(rf"\\color\{{({AMBER})\}}", src):
         hit(m.start(), f"\\color{{{m.group(1)}}}")
 
-    # Styles that hand #1 to the text colour, and styles with a fixed amber colour
-    text_styles, amber_styles = set(), set()
-    for m in re.finditer(r"([A-Za-z][\w ]*)/\.style\s*=\s*\{", src):
-        body, _ = balanced(src, m.end() - 1, "{", "}")
-        opts = split_top(body)
-        if any(o == "#1" or o.startswith("#1!") or re.match(r"(?:text|color)\s*=\s*#1", o) for o in opts):
-            text_styles.add(m.group(1).strip())
-        # a style with a fixed amber colour (e.g. an arrow style): only a problem
-        # when a node or a node label on the path uses it without text=
-        if any(AMBER_RE.match(o) for o in opts) and not any(o.startswith("text") and "=" in o for o in opts):
-            amber_styles.add(m.group(1).strip())
+    # Styles from the shared .sty files (posters inherit flownum, zonebox, ...)
+    # plus the styles this file defines
+    text_styles, amber_styles = collect_styles(src)
+    text_styles |= base_styles[0]
+    amber_styles |= base_styles[1]
 
     def is_amber(o):
         return bool(AMBER_RE.match(o)) or o in amber_styles
@@ -164,7 +173,12 @@ def main(args):
             files += sorted(p for p in t.rglob("*.sty") if "build" not in p.parts)
         else:
             files.append(t)
-    hits = [h for f in files for h in check_file(f)]
+    base = [set(), set()]
+    for sty in sorted((root / "templates").glob("*.sty")):
+        t, a = collect_styles(strip_comments(sty.read_text(encoding="utf-8")))
+        base[0] |= t
+        base[1] |= a
+    hits = [h for f in files for h in check_file(f, base)]
     for h in hits:
         print(h)
     print(f"check-amber-text: {len(hits)} amber-as-text finding(s) in {len(files)} file(s)")

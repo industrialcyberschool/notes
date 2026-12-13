@@ -28,13 +28,13 @@ Violations can result in penalties of \textbf{over \$1 million per violation per
 
 \begin{center}
 \rowcolors{2}{lightgray}{white}
-\begin{tabular}{p{2.2cm}p{2.2cm}p{2.2cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2cm}}
 \rowcolor{primary}
 \textcolor{white}{\bfseries Impact} & \textcolor{white}{\bfseries Criteria} & \textcolor{white}{\bfseries Requirements} \\
 \midrule
-\riskhigh High & Control centers $\geq$3000 MW & Most stringent \\
-\riskmedium Med & Generation 1500+ MW & Substantial \\
-\risklow Low & Remaining BES assets & Baseline \\
+\riskhigh\hspace{0.2em}High & Control centers $\geq$3000 MW & Most stringent \\
+\riskmedium\hspace{0.2em}Med & Generation 1500+ MW & Substantial \\
+\risklow\hspace{0.2em}Low & Remaining BES assets & Baseline \\
 \end{tabular}
 \end{center}
 
@@ -46,7 +46,7 @@ Violations can result in penalties of \textbf{over \$1 million per violation per
     dev/.style={rectangle, draw=#1!60, thick, fill=#1!12, rounded corners=2pt,
         minimum height=0.35cm, align=center, font=\scriptsize},
     dev/.default={otaccent},
-    lbl/.style={font=\scriptsize\bfseries, text=#1},
+    lbl/.style={font=\scriptsize\bfseries, text=#1, fill=white, inner sep=1.5pt},
 ]
     % PSP (outer)
     \node[peri=otwarning, minimum width=5.8cm, minimum height=2.5cm] (psp) at (0,0) {};

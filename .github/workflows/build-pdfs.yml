@@ -15,6 +15,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Check brand colour rule (amber is never text)
+        run: python3 scripts/check-amber-text.py
+
       - name: Install LaTeX
         run: |
           sudo apt-get update
@@ -27,9 +30,6 @@ jobs:
             texlive-luatex \
             latexmk \
             poppler-utils
-
-      - name: Check brand colour rule (amber is never text)
-        run: python3 scripts/check-amber-text.py
 
       - name: Build all PDFs
         run: make parallel

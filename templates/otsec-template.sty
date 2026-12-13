@@ -550,29 +550,29 @@
 %  RISK LEVEL INDICATORS
 % ============================================================================
 
-\newcommand{\riskcritical}{\tikz\node[fill=danger, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{CRITICAL};\hspace{0.3em}}
-\newcommand{\riskhigh}{\tikz\node[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{HIGH};\hspace{0.3em}}
-\newcommand{\riskmedium}{\tikz\node[draw=highlight, line width=1pt, fill=white, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{MEDIUM};\hspace{0.3em}}
-\newcommand{\risklow}{\tikz\node[fill=success, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{LOW};\hspace{0.3em}}
+\newcommand{\riskcritical}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=danger, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{CRITICAL};\hspace{0.3em}}
+\newcommand{\riskhigh}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{HIGH};\hspace{0.3em}}
+\newcommand{\riskmedium}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[draw=highlight, line width=1pt, fill=white, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{MEDIUM};\hspace{0.3em}}
+\newcommand{\risklow}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=success, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{LOW};\hspace{0.3em}}
 
 % ============================================================================
 %  SECURITY LEVEL INDICATORS (for IEC 62443)
 % ============================================================================
 
-\newcommand{\slone}{\tikz\node[fill=success, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 1};}
-\newcommand{\sltwo}{\tikz\node[fill=info, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 2};}
-\newcommand{\slthree}{\tikz\node[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 3};}
-\newcommand{\slfour}{\tikz\node[fill=danger, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 4};}
+\newcommand{\slone}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=success, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 1};}
+\newcommand{\sltwo}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=info, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 2};}
+\newcommand{\slthree}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 3};}
+\newcommand{\slfour}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=danger, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1cm, align=center]{SL 4};}
 
 % ============================================================================
 %  ZONE LEVEL INDICATORS (for Purdue Model)
 % ============================================================================
 
-\newcommand{\zonezero}{\tikz\node[fill=zone0, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 0};}
-\newcommand{\zoneone}{\tikz\node[fill=zone1, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 1};}
-\newcommand{\zonetwo}{\tikz\node[fill=zone2, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 2};}
-\newcommand{\zonethree}{\tikz\node[fill=zone3, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 3};}
-\newcommand{\zonedmz}{\tikz\node[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{DMZ};}
-\newcommand{\zonefour}{\tikz\node[fill=zone4, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 4/5};}
+\newcommand{\zonezero}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=zone0, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 0};}
+\newcommand{\zoneone}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=zone1, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 1};}
+\newcommand{\zonetwo}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=zone2, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 2};}
+\newcommand{\zonethree}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=zone3, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 3};}
+\newcommand{\zonedmz}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=highlight, text=darkgray, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{DMZ};}
+\newcommand{\zonefour}{\tikz[baseline=(otsecbadge.base)]\node(otsecbadge)[fill=zone4, text=white, font=\scriptsize\bfseries, inner sep=3pt, rounded corners=2pt, minimum width=1.4cm, align=center]{Level 4/5};}
 
 \endinput

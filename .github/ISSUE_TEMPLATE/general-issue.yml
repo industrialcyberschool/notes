@@ -1,5 +1,5 @@
 name: General Issue
-description: Report a bug, suggest an improvement, or ask a question
+description: Suggest an improvement, report a template or build problem, or ask a question (mistakes in a note go to the errata page)
 title: ""
 labels: []
 body:
@@ -9,7 +9,6 @@ body:
       label: Issue Type
       description: What type of issue is this?
       options:
-        - Bug / Error in document
         - Content improvement
         - Template / Styling issue
         - Build / CI issue
