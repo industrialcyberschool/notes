@@ -112,7 +112,7 @@ done
 
 cat >> "$OUT" << HTMLEOF
 </div>
-<div class="note"><strong>How these notes are made.</strong> Produced with AI (Claude). Release approved by the maintainer, Matthias Niedermaier.
+<div class="note"><strong>How these notes are made.</strong> Produced with AI. Release approved by the maintainer, Matthias Niedermaier.
 They are provided on a best-effort basis: verify critical information against the cited standards and sources before you rely on it.
 Sources: <a href="${REPO}">${REPO#https://}</a>. Found a mistake? See and report it on the <a href="/errata/">errata page</a>, the one place for corrections to all Industrial Cyber School material. Missing a topic? <a href="${REPO}/issues/new?template=new-document-request.yml">Request a document</a>.</div>
 <p class="muted">Last updated: ${UPDATED}</p>

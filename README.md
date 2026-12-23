@@ -237,7 +237,7 @@ PDF.js is pinned at 3.11.174; it is affected by CVE-2024-4367, which the viewer 
 
 ## How these notes are made
 
-> Produced with AI (Claude). Release approved by the maintainer, Matthias Niedermaier. The notes are provided on a best-effort basis without any guarantee of correctness or completeness: verify critical information against the cited standards and official sources before you apply it in production environments. Sources: this repository. Found a mistake? Corrections for all Industrial Cyber School material are collected in one place: [industrialcyberschool.com/errata](https://industrialcyberschool.com/errata/).
+> Produced with AI. Release approved by the maintainer, Matthias Niedermaier. The notes are provided on a best-effort basis without any guarantee of correctness or completeness: verify critical information against the cited standards and official sources before you apply it in production environments. Sources: this repository. Found a mistake? Corrections for all Industrial Cyber School material are collected in one place: [industrialcyberschool.com/errata](https://industrialcyberschool.com/errata/).
 
 ---
 
