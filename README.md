@@ -12,6 +12,7 @@
 [![Build PDFs](https://github.com/industrialcyberschool/notes/actions/workflows/build-pdfs.yml/badge.svg)](https://github.com/industrialcyberschool/notes/actions/workflows/build-pdfs.yml)
 [![Read online](https://img.shields.io/badge/read-industrialcyberschool.com%2Fnotes-15191E.svg)](https://industrialcyberschool.com/notes/)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-5A6672.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![YouTube: launching soon](https://img.shields.io/badge/YouTube-launching%20soon-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@industrialcyberschool)
 
 **[Read the documents at industrialcyberschool.com/notes](https://industrialcyberschool.com/notes/)**
 
@@ -23,7 +24,7 @@ No download or build required: every document and poster opens in the browser.
 
 ## About
 
-OT Security Notes are part of **[Industrial Cyber School](https://industrialcyberschool.com/)** (hands-on OT security, from PLC to policy).
+OT Security Notes are part of **[Industrial Cyber School](https://industrialcyberschool.com/)** (hands-on OT security, from PLC to policy), a free OT security video course on [YouTube](https://www.youtube.com/@industrialcyberschool) (launching soon).
 This repository contains the **LaTeX sources** of the notes; the PDFs are built by CI and published at
 [industrialcyberschool.com/notes](https://industrialcyberschool.com/notes/).
 
@@ -95,6 +96,7 @@ notes/
 │   ├── brand/                  # Industrial Cyber School logo and mark (PDF)
 │   └── skeleton/               # Starting files used by `make new`
 ├── scripts/
+│   ├── check-amber-text.py     # Brand rule: amber is never a text colour
 │   ├── check-poster-fill.py    # Poster fill-percentage check
 │   ├── generate-search-index.sh  # Full-text search index for the website
 │   └── generate-index.sh       # GitHub Pages index page
@@ -163,6 +165,7 @@ make posters-parallel          # Build all posters in parallel
 # Validation
 make check-poster-fill         # Check posters are >= 85% filled
 make check-missing-posters     # Find documents without poster.tex
+make check-amber-text          # Brand rule: amber is never a text colour
 ```
 
 ### Creating a New Document
@@ -241,8 +244,20 @@ PDF.js is pinned at 3.11.174; it is affected by CVE-2024-4367, which the viewer 
 
 ---
 
+## Support the course
+
+The course is free. If it helps you, you can buy the author a coffee.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/mniedermaier)
+
+---
+
 <div align="center">
 
-**[Browse documents](https://industrialcyberschool.com/notes/)** · **[Industrial Cyber School](https://industrialcyberschool.com/)** · **[Errata](https://industrialcyberschool.com/errata/)** · **[Request document](https://github.com/industrialcyberschool/notes/issues/new?template=new-document-request.yml)**
+**[Browse documents](https://industrialcyberschool.com/notes/)** · **[Request document](https://github.com/industrialcyberschool/notes/issues/new?template=new-document-request.yml)**
+
+**Part of [Industrial Cyber School](https://industrialcyberschool.com/)** · made with AI, reviewed by a human OT security expert
+
+[Lab](https://github.com/industrialcyberschool/labs) · [Portfolio template](https://github.com/industrialcyberschool/portfolio-template) · [OT Security Notes](https://github.com/industrialcyberschool/notes) · [Errata](https://github.com/industrialcyberschool/errata) · [Website](https://industrialcyberschool.com) · [YouTube (launching soon)](https://www.youtube.com/@industrialcyberschool)
 
 </div>
